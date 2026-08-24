@@ -7,6 +7,15 @@ const { resolve } = createResolver(import.meta.url)
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  experimental: {
+    payloadExtraction: false,
+    defaults: {
+      // Apache DirectoryIndex serves …/index.html for /games/, /about/, etc.
+      nuxtLink: {
+        trailingSlash: 'append',
+      },
+    },
+  },
   image: {
     // Netlify Image CDN in Netlify CI; IPX locally (ipxStatic when running `nuxt generate`)
     provider: process.env.NETLIFY ? 'netlify' : 'ipx',
@@ -75,6 +84,11 @@ export default defineNuxtConfig({
     }
   },
   app: {
+    // Deploy under a subfolder (e.g. Apache /test/) with: NUXT_APP_BASE_URL=/test/ npm run generate:subdir
+    baseURL: (() => {
+      const raw = process.env.NUXT_APP_BASE_URL || '/'
+      return raw.endsWith('/') ? raw : `${raw}/`
+    })(),
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       title: 'ForgePlay Studio',
@@ -108,6 +122,7 @@ export default defineNuxtConfig({
   },
   site: {
     url: 'https://forgeplay.studio/',
-    name: 'ForgePlay Studio'
-  }
+    name: 'ForgePlay Studio',
+    trailingSlash: true,
+  },
 })

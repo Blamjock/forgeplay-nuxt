@@ -6,8 +6,10 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "dev-mobile": "nuxt dev mobile",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate && node scripts/relativize-static-html.mjs",
+    "generate:subdir": "NUXT_APP_BASE_URL=/test/ nuxt generate && NUXT_APP_BASE_URL=/test/ node scripts/relativize-static-html.mjs",
     "preview": "nuxt preview",
+    "preview:static": "npx serve .output/public",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

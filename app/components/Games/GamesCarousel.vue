@@ -30,11 +30,11 @@ function isVideo(slide: CarouselSlide) {
 }
 
 function imageSrc(url: string) {
-  return `/games/${props.gameId}${url}`
+  return gameAssetSrc(props.gameId, url)
 }
 
 function videoSrc(url: string) {
-  return `/images/games/${props.gameId}${url}`
+  return gameVideoSrc(props.gameId, url)
 }
 
 function setMainVideoRef(el: unknown, index: number) {
@@ -90,7 +90,7 @@ watch(selectedIndex, (index) => {
           class="embla__slide"
         >
           <video
-            v-if="isVideo(slide)"
+            v-if="isVideo(slide) && videoSrc(slide.url)"
             :ref="(el) => setMainVideoRef(el, index)"
             :src="videoSrc(slide.url)"
             class="embla__image"
@@ -100,7 +100,7 @@ watch(selectedIndex, (index) => {
             :aria-label="slide.alt || 'Trailer'"
           />
           <NuxtImg
-            v-else
+            v-else-if="imageSrc(slide.url)"
             :src="imageSrc(slide.url)"
             class="embla__image"
             :alt="slide.alt"
@@ -117,7 +117,7 @@ watch(selectedIndex, (index) => {
           :class="{ 'is-selected': selectedIndex === index }"
           @click="onThumbClick(index)"
         >
-          <div v-if="isVideo(slide)" class="embla__thumb-video">
+          <div v-if="isVideo(slide) && videoSrc(slide.url)" class="embla__thumb-video">
             <video
               :src="videoSrc(slide.url)"
               class="embla__image"
@@ -131,7 +131,7 @@ watch(selectedIndex, (index) => {
             </span>
           </div>
           <NuxtImg
-            v-else
+            v-else-if="imageSrc(slide.url)"
             :src="imageSrc(slide.url)"
             class="embla__image"
             :alt="slide.alt"

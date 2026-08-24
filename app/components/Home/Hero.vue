@@ -18,10 +18,11 @@ import Autoplay from 'embla-carousel-autoplay'
     return emblaApi.value ? emblaApi.value.slideNodes() : [];
   });
   
-const { data } = await useAsyncData('hero_games', () => {
-  return queryCollection('games').limit(3)
+const { data } = await useAsyncData('hero_games', async () => {
+  const games = await queryCollection('games').limit(6)
     .select('title', 'path', 'game_id', 'hero_image', 'hero_bg', 'icon', 'name', 'genre', 'release_date')
     .all();
+  return games.filter((game) => game.game_id && game.hero_bg && game.icon && game.hero_image).slice(0, 3);
 });
 
 </script>

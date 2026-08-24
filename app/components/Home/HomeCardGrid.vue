@@ -5,17 +5,17 @@ import { NuxtImg } from '#components';
     {
       icon: 'design.svg',
       title: 'Design',
-      description: 'Lorem ipsum dolor sit amet consectetur. Volutpat nullam enim in neque id nam. ',
+      description: 'We build solid gameplay and stable systems, focusing purely on pure fun.',
     },
     {
       icon: 'development.svg',
       title: 'Development',
-      description: 'Lorem ipsum dolor sit amet consectetur. Volutpat nullam enim in neque id nam. ',
+      description: 'We write clean, optimized code to bring your game mechanics to life.',
     },
     {
       icon: 'baloon.svg',
       title: 'Storytelling',
-      description: 'Lorem ipsum dolor sit amet consectetur. Volutpat nullam enim in neque id nam. ',
+      description: 'We invent stories and interactive worlds that keep players glued to the screen.',
     },]
 
 </script>

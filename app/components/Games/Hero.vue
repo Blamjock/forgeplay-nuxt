@@ -25,7 +25,8 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
     
     <div class="hero-wrapper">
       <NuxtImg
-      :src="`/games/${game.game_id}${game.hero_bg}`"
+      v-if="gameAssetSrc(game.game_id, game.hero_bg)"
+      :src="gameAssetSrc(game.game_id, game.hero_bg)"
       class="hero-bg full-width"
       alt=""
       width="100vw"
@@ -33,7 +34,8 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
       />
       <div class="hero-content">
         <NuxtImg 
-        :src="`/games/${game.game_id}${game.icon}`"
+        v-if="gameAssetSrc(game.game_id, game.icon)"
+        :src="gameAssetSrc(game.game_id, game.icon)"
         class="icon"
         :alt="game.name"
         width="80"
@@ -50,7 +52,8 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
     <div class="hero-image-wrapper">
       <div class="hero-image">
         <NuxtImg
-        :src="`/games/${game.game_id}${game.hero_image}`"
+        v-if="gameAssetSrc(game.game_id, game.hero_image)"
+        :src="gameAssetSrc(game.game_id, game.hero_image)"
         class="hero-image"
         alt=""
         

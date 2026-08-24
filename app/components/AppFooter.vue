@@ -6,7 +6,7 @@
       <ul class="footer-nav__social full-width">
         <li>
           <NuxtLink
-            href="https://discord.gg/your-discord-link"
+            href="https://discord.gg/4xhGRUUBJv"
             target="_blank"
             rel="noopener noreferrer"
           >

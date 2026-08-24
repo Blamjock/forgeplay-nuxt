@@ -2,7 +2,7 @@
 
 
 const { data } = await useAsyncData('games', () => {
-  return queryCollection('games').limit(3).select('title', 'path', 'game_id', 'cover_image','release_date','name').all();
+  return queryCollection('games').select('title', 'path', 'game_id', 'cover_image','release_date','name').all();
 });
 const gamesStatus = useState<Record<string, IGameStatus>>('gamesStatus', () => shallowRef({}));
 if (data.value) {
@@ -16,6 +16,18 @@ if (data.value) {
     }
   }
 }
+
+const hasReleased = computed(() =>
+  data.value?.some((game) => gamesStatus.value[game.game_id]?.status_id === 'released') ?? false
+)
+
+const featuredGames = computed(() => {
+  if (!data.value) return []
+  const preferredStatus = hasReleased.value ? 'released' : 'in_progress'
+  return data.value
+    .filter((game) => gamesStatus.value[game.game_id]?.status_id === preferredStatus)
+    .slice(0, 3)
+})
 
 </script>
 
@@ -39,9 +51,9 @@ if (data.value) {
       
       <div class="grid grid-cols-1 gap-10 xl:gap-16">
         <BaseCoverCard
-          v-for="game in data"
+          v-for="game in featuredGames"
           :key="game.game_id"
-          :image="game.cover_image && `/games/${game.game_id}${game.cover_image}`"
+          :image="gameAssetSrc(game.game_id, game.cover_image)"
           :title="game.name"
           :url="`/games/${game.game_id}`"
           >

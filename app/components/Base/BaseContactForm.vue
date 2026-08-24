@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  const contactEndpoint = appPath('/contact.php')
+
   const formFeedback = ref({
     title: "",
     message: "",
@@ -7,12 +9,10 @@
   const messageSent = ref(false);
   const submitted = ref(false);
   const success = ref(false);
-  const handleSubmit = (event: Event) => {
-    console.log(event.target);
+  const handleSubmit = async (event: Event) => {
     event.preventDefault();
 
     const myForm = event.target;
-
     const formData = new FormData(myForm as HTMLFormElement);
 
     const urlSearchParams = new URLSearchParams();
@@ -20,25 +20,37 @@
       urlSearchParams.append(key, value.toString());
     });
 
-    fetch("/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: urlSearchParams.toString(),
-    })
-      .then(() => {
-        formFeedback.value.status = "success";
-        formFeedback.value.title = "Thank you for your message!";
-        formFeedback.value.message = "We will get back to you shortly.";
-        messageSent.value = true;
-        success.value = true;
-      })
-      .catch((error) => {
-        formFeedback.value.status = "error";
-        formFeedback.value.title = "Oops! Something went wrong.";
-        formFeedback.value.message = error.message;
-        messageSent.value = true;
-        success.value = false;
+    try {
+      const res = await fetch(contactEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: urlSearchParams.toString(),
       });
+
+      let payload: { ok?: boolean; error?: string } = {};
+      try {
+        payload = await res.json();
+      } catch {
+        payload = {};
+      }
+
+      if (!res.ok || !payload.ok) {
+        throw new Error(payload.error || "Request failed");
+      }
+
+      formFeedback.value.status = "success";
+      formFeedback.value.title = "Thank you for your message!";
+      formFeedback.value.message = "We will get back to you shortly.";
+      messageSent.value = true;
+      success.value = true;
+    } catch (error) {
+      formFeedback.value.status = "error";
+      formFeedback.value.title = "Oops! Something went wrong.";
+      formFeedback.value.message =
+        error instanceof Error ? error.message : "Unable to send message";
+      messageSent.value = true;
+      success.value = false;
+    }
   };
 </script>
 
@@ -47,13 +59,17 @@
     <form
       name="contact"
       method="post"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
+      :action="contactEndpoint"
       :class="{ sent: messageSent, success: success, submitted: submitted }"
       @submit="handleSubmit"
     >
       <div class="form-group">
-        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden" aria-hidden="true">
+          <label>
+            Don’t fill this out:
+            <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
         <label>
           <span>Name*</span>
           <input
@@ -64,7 +80,7 @@
           />
         </label>
         <label>
-          <span>Email*</span>
+          <span>email*</span>
           <input
             type="email"
             name="email"

@@ -1,10 +1,18 @@
 <script lang="ts" setup>
 const route = useRoute();
-const { data } = await useAsyncData(route.path, () => {
-  return queryCollection('games').path(route.path).first();
-});
+const gamePath = computed(() => route.path.replace(/\/+$/, '') || '/')
+const { data } = await useAsyncData(
+  () => gamePath.value,
+  () => queryCollection('games').path(gamePath.value).first(),
+  {
+    watch: [gamePath],
+    getCachedData(key, nuxtApp) {
+      return nuxtApp.payload.data[key]
+    },
+  },
+);
 useHead({
-  title: data.value?.title,
+  title: () => data.value?.title,
 })
 </script>
 
