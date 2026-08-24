@@ -8,7 +8,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   image: {
-    provider: 'netlify',
+    // Netlify Image CDN in Netlify CI; IPX locally (ipxStatic when running `nuxt generate`)
+    provider: process.env.NETLIFY ? 'netlify' : 'ipx',
     format: ['avif', 'webp'],
     alias: {
       games: '/images/games',

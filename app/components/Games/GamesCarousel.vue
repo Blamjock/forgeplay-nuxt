@@ -1,46 +1,107 @@
 <script lang="ts" setup>
 import emblaCarouselVue from 'embla-carousel-vue'
-import type { GamesCollectionItem } from '@nuxt/content';
-import { watchOnce } from '@vueuse/core';
+import type { GamesCollectionItem } from '@nuxt/content'
+import { watchOnce } from '@vueuse/core'
 
-  const {carousel, gameId} = defineProps<{carousel: GamesCollectionItem['carousel'], gameId: GamesCollectionItem['id'] }>();
-  const selectedIndex = ref<number>(0);
-  const [emblaMainRef, emblaMainApi] = emblaCarouselVue(carousel?.options);
-  const [emblaThumbnailRef, emblaThumbnailApi] = emblaCarouselVue(carousel?.options);
+type CarouselSlide = NonNullable<NonNullable<GamesCollectionItem['carousel']>['slides']>[number]
 
-  function onSelect() {
-  if (!emblaMainApi.value || !emblaThumbnailApi.value)
-    return
+const props = defineProps<{
+  carousel: GamesCollectionItem['carousel']
+  gameId: string
+}>()
+
+const selectedIndex = ref(0)
+const mainVideoRefs = ref<HTMLVideoElement[]>([])
+
+const slides = computed(() => {
+  const list = [...(props.carousel?.slides ?? [])]
+  return list.sort((a, b) => {
+    const aVideo = a.type === 'video' ? 0 : 1
+    const bVideo = b.type === 'video' ? 0 : 1
+    return aVideo - bVideo
+  })
+})
+
+const [emblaMainRef, emblaMainApi] = emblaCarouselVue(props.carousel?.options)
+const [emblaThumbnailRef, emblaThumbnailApi] = emblaCarouselVue(props.carousel?.options)
+
+function isVideo(slide: CarouselSlide) {
+  return slide.type === 'video'
+}
+
+function imageSrc(url: string) {
+  return `/games/${props.gameId}${url}`
+}
+
+function videoSrc(url: string) {
+  return `/images/games/${props.gameId}${url}`
+}
+
+function setMainVideoRef(el: unknown, index: number) {
+  if (el instanceof HTMLVideoElement) {
+    mainVideoRefs.value[index] = el
+  }
+}
+
+function pauseInactiveVideos(activeIndex: number) {
+  for (const [index, video] of mainVideoRefs.value.entries()) {
+    if (!video) continue
+    if (index !== activeIndex) {
+      video.pause()
+    }
+  }
+}
+
+function onSelect() {
+  if (!emblaMainApi.value || !emblaThumbnailApi.value) return
   selectedIndex.value = emblaMainApi.value.selectedScrollSnap()
   emblaThumbnailApi.value.scrollTo(emblaMainApi.value.selectedScrollSnap())
+  pauseInactiveVideos(selectedIndex.value)
 }
 
 function onThumbClick(index: number) {
-  if (!emblaMainApi.value || !emblaThumbnailApi.value)
-    return
+  if (!emblaMainApi.value || !emblaThumbnailApi.value) return
   emblaMainApi.value.scrollTo(index)
 }
 
-watchOnce(emblaMainApi, (emblaMainApi) => {
-  if (!emblaMainApi)
-    return
-
+watchOnce(emblaMainApi, (api) => {
+  if (!api) return
   onSelect()
-  emblaMainApi.on("select", onSelect)
-  emblaMainApi.on("reInit", onSelect)
+  api.on('select', onSelect)
+  api.on('reInit', onSelect)
 })
-  
 
-
+watch(selectedIndex, (index) => {
+  pauseInactiveVideos(index)
+})
 </script>
 
 <template>
-  <div v-if="carousel?.slides && carousel?.slides?.length > 0"  class="embla" :class="{'embla__vertical': carousel?.options?.axis === 'y'}">
+  <div
+    v-if="slides.length > 0"
+    class="embla"
+    :class="{ embla__vertical: carousel?.options?.axis === 'y' }"
+  >
     <div ref="emblaMainRef" class="embla__viewport">
       <div class="embla__container">
-        <div v-for="(slide, index) in carousel?.slides" :key="`slide-${index}`" class="embla__slide">
+        <div
+          v-for="(slide, index) in slides"
+          :key="`slide-${slide.type}-${slide.url}`"
+          class="embla__slide"
+        >
+          <video
+            v-if="isVideo(slide)"
+            :ref="(el) => setMainVideoRef(el, index)"
+            :src="videoSrc(slide.url)"
+            class="embla__image"
+            controls
+            playsinline
+            preload="metadata"
+            :aria-label="slide.alt || 'Trailer'"
+          />
           <NuxtImg
-            :src="`/games/${gameId}${slide.url}`"
+            v-else
+            :src="imageSrc(slide.url)"
             class="embla__image"
             :alt="slide.alt"
           />
@@ -49,16 +110,29 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
     </div>
     <div ref="emblaThumbnailRef" class="embla__thumbnails">
       <div class="embla__container">
-        <div 
-        v-for="(slide, index) in carousel?.slides" 
-        :key="`thumb-${index}`" 
-        class="embla__slide" 
-        :class="{'is-selected': selectedIndex === index}"
-        @click="onThumbClick(index)"
-        
+        <div
+          v-for="(slide, index) in slides"
+          :key="`thumb-${slide.type}-${slide.url}`"
+          class="embla__slide"
+          :class="{ 'is-selected': selectedIndex === index }"
+          @click="onThumbClick(index)"
         >
+          <div v-if="isVideo(slide)" class="embla__thumb-video">
+            <video
+              :src="videoSrc(slide.url)"
+              class="embla__image"
+              muted
+              playsinline
+              preload="metadata"
+              :aria-label="slide.alt || 'Trailer preview'"
+            />
+            <span class="embla__play-badge" aria-hidden="true">
+              <Icon name="pixelarticons:play" class="size-5" />
+            </span>
+          </div>
           <NuxtImg
-            :src="`/games/${gameId}${slide.url}`"
+            v-else
+            :src="imageSrc(slide.url)"
             class="embla__image"
             :alt="slide.alt"
           />
@@ -68,7 +142,7 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   </div>
 </template>
 
-<style  scoped>
+<style scoped>
 @reference 'assets/css/main.css';
 .embla{
   --vertical-size: 95vh;
@@ -107,7 +181,7 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   @apply flex-shrink-0;
 }
 .embla__thumbnails .embla__slide {
-  @apply opacity-30 min-w-0 transition-opacity duration-300;
+  @apply opacity-30 min-w-0 transition-opacity duration-300 cursor-pointer;
   flex-basis: 25%;
   &:is(.embla__vertical .embla__slide) {
     flex-basis: auto;
@@ -127,5 +201,13 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   &:is(.embla__vertical .embla__image) {
     @apply h-full w-auto;
   }
+}
+
+.embla__thumb-video {
+  @apply relative h-full w-full;
+}
+
+.embla__play-badge {
+  @apply absolute inset-0 m-auto flex size-10 items-center justify-center rounded-full bg-background/70 text-orange pointer-events-none;
 }
 </style>
