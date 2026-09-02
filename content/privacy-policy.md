@@ -3,83 +3,83 @@ title: Privacy Policy
 class: prose-legal
 ---
 
-Lo scopo del presente documento è di informare la persona fisica (di seguito “**Interessato**”) relativamente al trattamento dei suoi dati personali (di seguito “**Dati Personali**”) raccolti dal titolare del trattamento, Massimiliano Ariani, via Ortola 23 54100 - Massa (MS) , Codice Fiscale RNAMSM84C07G628P, Partita IVA IT01214730457, indirizzo e-mail massimiliano.ariani@gmail.com, (di seguito “**Titolare**”), tramite l’applicazione TuTam (di seguito “**Applicazione**”).
+The purpose of this document is to inform the natural person (hereinafter “Data Subject”) regarding the processing of their personal data (hereinafter “Personal Data”) collected by the data controller, Forge Play Studio sl, VAT number: B26678193, e-mail address [info@forgeplay.it](mailto:info@forgeplay.it), through the application. Modifications and updates will be binding as soon as they are published on the Application. In case of non-acceptance of the changes made to this Privacy Policy, the Data Subject is required to cease using this Application and may request the Data Controller to delete their Personal Data.
 
-Le modifiche e gli aggiornamenti saranno vincolanti non appena pubblicati sull’Applicazione. In caso di mancata accettazione delle modifiche apportate all’Informativa Privacy, l’Interessato è tenuto a cessare l’utilizzo di questa Applicazione e può richiedere al Titolare di cancellare i propri Dati Personali.
+### Categories of Personal Data Processed
 
-## Categorie di Dati Personali trattati
+The Data Controller processes the following types of Personal Data provided voluntarily by the Data Subject:
 
-Il Titolare tratta le seguenti tipologie di Dati Personali forniti volontariamente dall’Interessato:
+- **Contact data:** name, surname, address, e-mail, telephone, images, authentication credentials, any additional information sent by the Data Subject, etc.
 
-- **Dati di contatto**: nome, cognome, indirizzo, e-mail, telefono, immagini, credenziali di autenticazione, eventuali ulteriori informazioni inviate dall'Interessato, etc.
+The Data Controller processes the following types of Personal Data collected automatically:
 
-Il Titolare tratta le seguenti tipologie di Dati Personali raccolti in maniera automatizzata:
+- **Navigation and application usage data:** such as, for example, pages visited, number of clicks, actions performed, duration of sessions, etc.
 
-- **Dati di navigazione e di utilizzo dell’Applicazione**: quali, ad esempio, pagine visitate, numero di clic, azioni compiute, durata delle sessioni, etc.
+Failure by the Data Subject to provide Personal Data for which there is a legal or contractual obligation, or if they constitute a necessary requirement for the conclusion of the contract with the Data Controller, will result in the Data Controller's inability to establish or continue the relationship with the Data Subject. The Data Subject who communicates Personal Data of third parties to the Data Controller is directly and exclusively responsible for their origin, collection, processing, communication, or dissemination.
 
-Il mancato conferimento da parte dell’Interessato dei Dati Personali per i quali sussiste l’obbligo legale, contrattuale o qualora costituiscano requisito necessario per la conclusione del contratto con il Titolare, comporterà l’impossibilità del Titolare di instaurare o proseguire il rapporto con l’Interessato.
 
-L’Interessato che comunichi al Titolare Dati Personali di terzi è direttamente ed esclusivamente responsabile della loro provenienza, raccolta, trattamento, comunicazione o diffusione.
 
-## Cookie e tecnologie simili
+### Cookies and Similar Technologies
 
-Non viene fatto uso di cookie per la trasmissione di informazioni di carattere personale, né vengono utilizzati cookie persistenti di alcun tipo, ovvero sistemi per il tracciamento degli Interessati. Pertanto, non vengono acquisiti dall’Applicazione i Dati Personali degli Interessati con queste tecnologie. Viene fatto uso di cookie tecnici di sessione (non persistenti), in modo strettamente limitato a quanto necessario per la navigazione sicura ed efficiente dell’Applicazione.
+Cookies are not used for the transmission of information of a personal nature, nor are persistent cookies of any kind used, nor systems for tracking Data Subjects. Therefore, the Personal Data of Data Subjects are not acquired by the Application through these technologies. Technical session cookies (non-persistent) are used strictly limited to what is necessary for the safe and efficient navigation of the Application.
 
-## Base giuridica e finalità del trattamento
+### Legal Basis and Purpose of Processing
 
-Il trattamento dei Dati Personali è necessario:
+The processing of Personal Data is necessary:
 
-- per l'esecuzione del contratto con l’Interessato e precisamente:
-  1.  **adempimento di ogni obbligo derivante dal rapporto precontrattuale o contrattuale con l’Interessato** 
-- per obbligo di legge e precisamente:
-  1.  **l’adempimento di qualunque obbligo previsto dalle vigenti normative**, leggi e regolamenti, in particolare, in materia tributaria e fiscale
+- **For the performance of the contract with the Data Subject**, specifically:
+  - fulfillment of any obligation deriving from the pre-contractual or contractual relationship with the Data Subject
+- **For a legal obligation**, specifically:
+  - fulfillment of any obligation provided for by current regulations, laws, and regulations, in particular in tax and fiscal matters
 
-I Dati Personali dell'Interessato possono inoltre essere utilizzati dal Titolare per tutelarsi in giudizio avanti le sedi giudiziarie competenti.
+The Personal Data of the Data Subject may also be used by the Data Controller to protect themselves in legal proceedings before the competent courts.
 
-## Modalità di trattamento e destinatari dei Dati Personali
+### Processing Methods and Recipients of Personal Data
 
-Il trattamento dei Dati Personali viene effettuato mediante strumenti cartacei e informatici con modalità organizzative e con logiche strettamente correlate alle finalità indicate e mediante l'adozione di adeguate misure di sicurezza.
+The processing of Personal Data is carried out using paper and IT tools with organizational methods and logics strictly related to the purposes indicated and through the adoption of appropriate security measures. Personal Data is processed exclusively by:
 
-I Dati Personali sono trattati esclusivamente da:
+- Persons authorized by the Data Controller to process Personal Data who have committed to confidentiality or have an appropriate legal obligation of confidentiality;
+- Entities that operate independently as distinct data controllers or entities designated as data processors by the Data Controller in order to perform all processing activities necessary to pursue the purposes stated in this policy (e.g., commercial partners, consultants, IT companies, service providers, hosting providers);
+- Entities or authorities to whom it is mandatory to communicate Personal Data by law or by order of the authorities.
 
-- persone autorizzate dal Titolare del trattamento dei Dati Personali che si sono impegnate alla riservatezza o abbiano un adeguato obbligo legale di riservatezza;
-- soggetti che operano in autonomia come distinti titolari del trattamento o da soggetti designati quali responsabili del trattamento dal Titolare al fine di svolgere tutte le attività di trattamento necessarie a perseguire le finalità di cui alla presente informativa (ad esempio, partner commerciali, consulenti, società informatiche, fornitori di servizi, hosting provider);
-- soggetti o enti a cui è obbligatorio comunicare i Dati Personali per obbligo di legge o per ordine delle autorità.
+The entities listed above are required to use appropriate safeguards to protect Personal Data and may only access those necessary to perform their assigned tasks. Personal Data will not be indiscriminately disseminated in any way.
 
-I soggetti sopra elencati sono tenuti a utilizzare le garanzie appropriate per proteggere i Dati Personali e possono accedere solo a quelli necessari per eseguire i compiti a loro assegnati.
+### Location
 
-I Dati Personali non verranno diffusi indiscriminatamente in alcun modo.
+Personal Data will not be transferred outside the territory of the European Economic Area (EEA).
 
-## Luogo
 
-I Dati Personali non saranno oggetto di alcun trasferimento al di fuori del territorio dello Spazio Economico Europeo (SEE).
 
-## Periodo di conservazione dei Dati Personali
+### Retention Period of Personal Data
 
-I Dati Personali saranno conservati per il periodo di tempo necessario ad adempiere alle finalità per i quali sono stati raccolti, in particolare:
+Personal Data will be kept for the period of time necessary to fulfill the purposes for which they were collected, in particular:
 
-- per finalità relative all’esecuzione del contratto tra il Titolare e l’Interessato, saranno conservati per tutta la durata del rapporto contrattuale e, dopo la cessazione, per il periodo di prescrizione ordinario pari a 10 anni. Nel caso di contenzioso giudiziale, per tutta la durata dello stesso, fino all’esaurimento dei termini di esperibilità delle azioni di impugnazione
-- per finalità relative al legittimo interesse del Titolare, saranno conservati fino al compimento di tale interesse
-- per l’adempimento di un obbligo di legge, per ordine di un’autorità e per la tutela in giudizio, saranno conservati nel rispetto delle tempistiche previste da detti obblighi, normative e comunque sino al compimento del termine prescrizionale previsto dalle norme in vigore
-- per finalità basate sul consenso dell’Interessato, saranno conservati sino alla revoca del consenso
 
-Al termine del periodo di conservazione, tutti i Dati Personali saranno cancellati o conservati in una forma che non consenta l’identificazione dell’Interessato.
 
-## Diritti dell’Interessato
+- For purposes relating to the execution of the contract between the Data Controller and the Data Subject, they will be kept for the entire duration of the contractual relationship and, after termination, for the ordinary statutory limitation period of 10 years. In the case of judicial litigation, for the entire duration of the same, until the exhaustion of the terms of applicability of the appeal actions;
+- For purposes relating to the legitimate interest of the Data Controller, they will be kept until the fulfillment of such interest;
+- For the fulfillment of a legal obligation, by order of an authority, and for legal protection, they will be kept in compliance with the timelines provided by said obligations, regulations, and in any case until the expiration of the limitation period provided by current regulations;
+- For purposes based on the consent of the Data Subject, they will be kept until the revocation of consent.
 
-Gli Interessati possono esercitare determinati diritti con riferimento ai Dati Personali trattati dal Titolare. In particolare, l’Interessato ha il diritto di:
+At the end of the retention period, all Personal Data will be deleted or stored in a form that does not allow the identification of the Data Subject.
 
-- essere informato sul trattamento dei propri Dati Personali
-- revocare il consenso in ogni momento
-- limitare il trattamento dei propri Dati Personali
-- opporsi al trattamento dei propri Dati Personali
-- accedere ai propri Dati Personali
-- verificare e chiedere la rettifica dei propri Dati Personali
-- ottenere la limitazione del trattamento dei propri Dati Personali
-- ottenere la cancellazione dei propri Dati Personali
-- trasferire i propri Dati Personali ad altro titolare
-- proporre reclamo all’autorità di controllo della protezione dei propri Dati Personali e/o agire in sede giudiziale.
+### Rights of the Data Subject
 
-Per esercitare i propri diritti, gli Interessati possono indirizzare una richiesta al seguente indirizzo e-mail massimiliano.ariani@gmail.com. Le richieste saranno prese in carico dal Titolare immediatamente ed evase nel più breve tempo possibile, in ogni caso entro 30 giorni.
+Data Subjects can exercise certain rights with reference to the Personal Data processed by the Data Controller. In particular, the Data Subject has the right to:
 
-Ultimo aggiornamento: **06/05/2023**
+- Be informed about the processing of their Personal Data;
+- Revoke consent at any time;
+- Limit the processing of their Personal Data;
+- Object to the processing of their Personal Data;
+- Access their Personal Data;
+- Verify and request the rectification of their Personal Data;
+- Obtain the restriction of the processing of their Personal Data;
+- Obtain the deletion of their Personal Data;
+- Transfer their Personal Data to another controller;
+- Lodge a complaint with the supervisory authority for the protection of their Personal Data and/or take legal action.
+
+To exercise their rights, Data Subjects can send a request to the following e-mail address: [info@forgeplay.it](mailto:info@forgeplay.it). Requests will be taken over by the Data Controller immediately and processed as soon as possible, in any case within 30 days.
+
+
+
+*Last updated: 05/06/2023*

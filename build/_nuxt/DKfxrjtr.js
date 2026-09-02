@@ -1,0 +1,1 @@
+import{_ as t,o as s,c as n,a as o}from"./C05c24yZ.js";const r={},_={class:"noise full-width"};function c(i,e){return s(),n("svg",_,[...e[0]||(e[0]=[o("rect",{width:"100%",height:"100%",filter:"url(#noise-filter)"},null,-1)])])}const l=Object.assign(t(r,[["render",c]]),{__name:"SvgNoiseBg"});export{l as _};
