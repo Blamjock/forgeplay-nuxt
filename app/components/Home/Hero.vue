@@ -6,12 +6,10 @@ import Autoplay from 'embla-carousel-autoplay'
   const slidesInView = ref<number[]>([]);
   onMounted(() => {
     if (emblaApi.value) {
-      console.log(emblaApi.value.slideNodes()) // Access API
       emblaApi.value.on('slidesInView', () => {
         slidesInView.value = emblaApi?.value?.slidesInView() || [];
-        console.log('Slides in view:', slidesInView.value, emblaApi?.value?.slidesInView());
-
       });
+      slidesInView.value = emblaApi.value.slidesInView() || [];
     }
   })
   const slides = computed(() => {

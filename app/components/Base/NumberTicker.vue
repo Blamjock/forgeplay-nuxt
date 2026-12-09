@@ -57,17 +57,34 @@ const isInView = useElementVisibility(spanRef, {
 
 const hasBeenInView = ref(false);
 
+const startTicker = () => {
+  if (hasBeenInView.value) {
+    return;
+  }
+  hasBeenInView.value = true;
+  transitionValue.value = props.direction === "down" ? 0 : props.value;
+};
+
 const stopIsInViewWatcher = watch(
   isInView,
   (isVisible) => {
-    if (isVisible && !hasBeenInView.value) {
-      hasBeenInView.value = true;
-      transitionValue.value = props.direction === "down" ? 0 : props.value;
+    if (isVisible) {
+      startTicker();
       stopIsInViewWatcher();
     }
   },
   { immediate: true },
 );
+
+onMounted(() => {
+  // Fallback when IntersectionObserver never fires (common with SSR/prerendered stats).
+  requestAnimationFrame(() => {
+    if (!hasBeenInView.value) {
+      startTicker();
+      stopIsInViewWatcher();
+    }
+  });
+});
 
 watch(
   () => props.value,

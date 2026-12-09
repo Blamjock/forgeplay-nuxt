@@ -44,6 +44,9 @@ export default defineNuxtConfig({
     '/': { prerender: true },
     '/about': { prerender: true },
     '/contact': { prerender: true },
+    '/games': { prerender: true },
+    '/join-the-test': { prerender: true },
+    '/privacy-policy': { prerender: true },
   },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },

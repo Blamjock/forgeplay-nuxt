@@ -17,7 +17,9 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
       });
     }
   }
-  const gameStatus = props.game.game_id ? gamesStatus.value[props.game.game_id] : null;
+const gameStatus = computed(() =>
+  props.game.game_id ? gamesStatus.value[props.game.game_id] : null,
+)
 </script>
 
 <template>
@@ -40,7 +42,7 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
         height="80"
         />
         <h2 class="page-title w-min min-w-1/2">{{ game.name }}</h2>
-        <p class="text-lg mb-10 flex items-center gap-2"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> /  <span class="text-yellow">{{gameStatus?.status }}</span> </p>
+        <p class="text-lg mb-10 flex items-center gap-2"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> /  <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
         </div>
