@@ -3,9 +3,22 @@ const route = useRoute()
 const { data: page } = await useAsyncData(route.path, () => {
   return queryCollection('content').path(route.path).first()
 })
-useHead({
-  title: page.value?.title,
+
+const description = page.value?.description
+  || 'Meet ForgePlay Studio: a team of video game enthusiasts creating games that stimulate critical thinking, creativity, and deliver meaningful messages.'
+
+usePageSeo({
+  title: page.value?.title || 'About Us',
+  description,
 })
+
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'AboutPage',
+    name: page.value?.title || 'About Us',
+    description,
+  }),
+])
 </script>
 
 <template>
@@ -24,10 +37,10 @@ useHead({
   <section class="compressed relative">
     <BaseGridBg  class="bottom-1/3"/>
     <AboutStats />
-    <video class="about-video" controls poster="/forgeplay_video_cover.jpg">
+    <video class="about-video" controls poster="/forgeplay_video_cover.jpg" preload="metadata">
               <source src="/Presentazione-Team.mp4" type="video/mp4">
               Your browser does not support the video tag.
-            </video>
+    </video>
     
   </section>
   <section>
@@ -54,7 +67,7 @@ useHead({
       bg-image="/images/footer-bg.jpg">
       <p class="sm:text-lg mb-10">
         Want to try our games? 
-        <br>Choose the games you like the most and and help us make our games better.
+        <br>Choose the games you like the most and help us make our games better.
         <br>By becoming our tester you will be able to access exclusive content.
       </p>
     </BaseCtaSection>

@@ -6,7 +6,8 @@ export default defineContentConfig({
       type: 'page',
       source: '**/*.md',
       schema: z.object({
-        class: z.string().default('prose')
+        class: z.string().default('prose'),
+        description: z.string().optional(),
       })
     }),
     games: defineCollection({
@@ -18,6 +19,7 @@ export default defineContentConfig({
         icon: z.string(),
         name: z.string(),
         game_id: z.string(),
+        description: z.string().optional(),
         cover_image: z.string().optional(),
         release_date: z.date().optional(),
         show_full_release_date: z.boolean().default(false),
@@ -28,7 +30,7 @@ export default defineContentConfig({
         platforms: z.array(z.object({
           platform_id: z.string(),
           url: z.string().optional(),
-          platform_name: z.string()
+          platform_name: z.string().optional()
         })).default([]),
         user_rating: z.number().optional(),
         carousel: z.object({

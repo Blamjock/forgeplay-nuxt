@@ -3,9 +3,47 @@ const route = useRoute();
 const { data } = await useAsyncData(route.path, () => {
   return queryCollection('games').path(route.path).first();
 });
-useHead({
-  title: data.value?.title,
+
+const game = computed(() => data.value)
+const title = computed(() => game.value?.name || game.value?.title || 'Game')
+const description = computed(() =>
+  game.value?.description
+  || `${title.value} by ForgePlay Studio — discover gameplay, platforms, and details.`
+)
+const ogImage = computed(() => {
+  if (!game.value?.game_id) return undefined
+  const cover = game.value.cover_image || game.value.hero_image
+  return cover ? `/images/games/${game.value.game_id}${cover}` : undefined
 })
+
+usePageSeo({
+  title: title.value,
+  description: description.value,
+  image: ogImage.value,
+})
+
+if (game.value) {
+  useSchemaOrg([
+    defineWebPage({
+      name: title.value,
+      description: description.value,
+    }),
+    defineSoftwareApp({
+      '@type': 'VideoGame',
+      name: title.value,
+      description: description.value,
+      image: ogImage.value,
+      applicationCategory: 'GameApplication',
+      genre: game.value.genre,
+      operatingSystem: game.value.platforms?.map(p => p.platform_name || p.platform_id).join(', ') || undefined,
+      author: {
+        '@type': 'Organization',
+        name: 'ForgePlay Studio',
+        url: 'https://forgeplay.studio',
+      },
+    }),
+  ])
+}
 </script>
 
 <template>

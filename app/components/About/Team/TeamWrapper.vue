@@ -11,7 +11,7 @@ const selectedPerson = ref(null as number | null);
 <template>
   <section v-if="data">
     <div class="team-bg" :class="{'active': selectedPerson !== null}">
-      <NuxtImg src="/team/team_background.png" alt="Team background" class="team-bg_bg w-full h-auto" />
+      <NuxtImg src="/team/team_background.png" alt="" aria-hidden="true" class="team-bg_bg w-full h-auto" loading="lazy" />
       <div v-if="typeof selectedPerson !== 'number'" class="team-preview">
         <div 
         v-for="person in data" 
@@ -40,8 +40,8 @@ const selectedPerson = ref(null as number | null);
         >
           <NuxtImg 
           :src="person.image || `/team/${person.slug}.png`" 
-          :alt="person.name"
-          
+          :alt="`${person.name}, ${person.role}`"
+          loading="lazy"
           class="w-full h-auto max-w-36"
           />
           

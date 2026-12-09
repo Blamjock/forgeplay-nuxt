@@ -7,7 +7,7 @@
     <nav class="footer-nav">
       <ul class="footer-nav__social full-width">
         <li>
-          <NuxtLink href="https://discord.gg/your-discord-link" target="_blank" rel="noopener noreferrer">
+          <NuxtLink href="https://discord.gg/EvHayMjaUT" target="_blank" rel="noopener noreferrer">
             <SvgSocial icon-id="discord" />
             <span>Discord</span>
           </NuxtLink>

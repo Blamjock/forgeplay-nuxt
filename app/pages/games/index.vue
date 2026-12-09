@@ -3,9 +3,22 @@ const route = useRoute()
 const { data: page } = await useAsyncData(route.path, () => {
   return queryCollection('content').path(route.path).first()
 })
-useHead({
-  title: page.value?.title,
+
+const description = page.value?.description
+  || 'Explore ForgePlay Studio games: purposeful titles designed to entertain, educate, and inspire critical thinking.'
+
+usePageSeo({
+  title: page.value?.title || 'Our Games',
+  description,
 })
+
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'CollectionPage',
+    name: page.value?.title || 'Our Games',
+    description,
+  }),
+])
 </script>
 
 <template>
@@ -29,7 +42,7 @@ useHead({
       bg-image="/images/footer-bg.jpg">
       <p class="sm:text-lg mb-10">
         Want to try our games? 
-        <br>Choose the games you like the most and and help us make our games better.
+        <br>Choose the games you like the most and help us make our games better.
         <br>By becoming our tester you will be able to access exclusive content.
       </p>
     </BaseCtaSection>
