@@ -58,7 +58,7 @@ if (data.value) {
         
 
 
-            <NuxtImg :src="`/games/${game.game_id}${game.cover_image}`" :alt="`${game.name || game.title} cover art`" width="600" height="350" loading="lazy" class="rounded-lg drop-shadow-md border-4 border-orange" />
+            <NuxtImg :src="`/games/${game.game_id}${game.cover_image}`" :alt="`${game.name || game.title} cover art`" width="600" height="350" loading="lazy" class="rounded-lg drop-shadow-md border-4 border-orange object-cover aspect-video" />
           </div>
         </div>
         
