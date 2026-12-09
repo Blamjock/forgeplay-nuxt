@@ -42,7 +42,9 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
           <NuxtImg
             :src="`/games/${gameId}${slide.url}`"
             class="embla__image"
-            :alt="slide.alt"
+            :alt="slide.alt || `Gameplay screenshot ${index + 1}`"
+            loading="lazy"
+            sizes="100vw md:800px"
           />
         </div>
       </div>
@@ -60,7 +62,8 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
           <NuxtImg
             :src="`/games/${gameId}${slide.url}`"
             class="embla__image"
-            :alt="slide.alt"
+            :alt="slide.alt ? `${slide.alt} thumbnail` : `Screenshot ${index + 1} thumbnail`"
+            loading="lazy"
           />
         </div>
       </div>

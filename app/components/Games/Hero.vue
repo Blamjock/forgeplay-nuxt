@@ -27,19 +27,23 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
       <NuxtImg
       :src="`/games/${game.game_id}${game.hero_bg}`"
       class="hero-bg full-width"
-      alt=""
-      width="100vw"
+      :alt="`${game.name} atmosphere background`"
+      width="1920"
       height="800"
+      loading="eager"
+      fetchpriority="high"
+      densities="1x"
       />
       <div class="hero-content">
         <NuxtImg 
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
-        :alt="game.name"
+        :alt="`${game.name} icon`"
         width="80"
         height="80"
+        loading="eager"
         />
-        <h2 class="page-title w-min min-w-1/2">{{ game.name }}</h2>
+        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-1/2">{{ game.name }}</component>
         <p class="text-lg mb-10 flex items-center gap-2"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> /  <span class="text-yellow">{{gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
@@ -52,9 +56,10 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
         <NuxtImg
         :src="`/games/${game.game_id}${game.hero_image}`"
         class="hero-image"
-        alt=""
-        
+        :alt="`${game.name} key art`"
         sizes="md:50vw lg:600px"
+        loading="eager"
+        fetchpriority="high"
         />
       </div>
     </div>

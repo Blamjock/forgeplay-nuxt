@@ -6,6 +6,7 @@ export default defineNuxtConfig({
   image: {
     provider: 'netlify',
     format: ['avif', 'webp'],
+    quality: 80,
     alias: {
       games: '/images/games',
       team: '/images/team',
@@ -27,12 +28,16 @@ export default defineNuxtConfig({
     },
   },
   modules: [
+   // Sitemap before Content so content collections can contribute URLs
+   '@nuxtjs/sitemap',
+   '@nuxtjs/robots',
+   'nuxt-schema-org',
+   'nuxt-seo-utils',
    '@nuxt/content',
    '@nuxt/eslint',
    '@nuxt/fonts',
    '@nuxt/image',
    'motion-v/nuxt',
-   'nuxt-seo-utils',
    '@netlify/nuxt',
   ],
   css: [
@@ -44,16 +49,27 @@ export default defineNuxtConfig({
     '/': { prerender: true },
     '/about': { prerender: true },
     '/contact': { prerender: true },
+    '/games': { prerender: true },
+    '/games/**': { prerender: true },
+    '/privacy-policy': { prerender: true },
+    '/join-the-test': { prerender: true },
+  },
+  site: {
+    url: 'https://forgeplay.studio',
+    name: 'ForgePlay Studio',
+    description:
+      'ForgePlay Studio creates purposeful video games that stimulate critical thinking, creativity, and deliver meaningful messages beyond entertainment.',
+    defaultLocale: 'en',
   },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      htmlAttrs: {
+        lang: 'en',
+      },
       title: 'ForgePlay Studio',
+      titleTemplate: '%s | ForgePlay Studio',
       meta: [
-        { name: 'description', content: '' },
-        { property: 'og:title', content: 'ForgePlay Studio' },
-        { property: 'og:description', content: '' },
-        { property: 'og:image', content: '' },
         { name: 'theme-color', content: '#040404' },
         { name: 'msapplication-TileColor', content: '#ffcc00' }
       ],
@@ -77,8 +93,37 @@ export default defineNuxtConfig({
       ]
     }
   },
-  site: {
-    url: 'https://forgeplay.studio/',
-    name: 'ForgePlay Studio'
-  }
+  seo: {
+    meta: {
+      description:
+        'ForgePlay Studio creates purposeful video games that stimulate critical thinking, creativity, and deliver meaningful messages beyond entertainment.',
+      ogSiteName: 'ForgePlay Studio',
+      ogImage: '/android-chrome-512x512.png',
+      twitterCard: 'summary_large_image',
+    },
+  },
+  sitemap: {
+    autoLastmod: true,
+    exclude: [
+      '/join-the-test',
+    ],
+    sources: [
+      '/api/__sitemap__/urls',
+    ],
+  },
+  robots: {
+    sitemap: 'https://forgeplay.studio/sitemap.xml',
+  },
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'ForgePlay Studio',
+      url: 'https://forgeplay.studio',
+      logo: '/android-chrome-512x512.png',
+      sameAs: [
+        'https://www.instagram.com/forgeplaystudio/',
+        'https://forgeplay.itch.io/',
+      ],
+    },
+  },
 })

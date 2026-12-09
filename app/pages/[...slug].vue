@@ -6,6 +6,26 @@ const { data: page } = await useAsyncData(route.path, () => {
 const pageClass = computed(() => {
   return page.value ? `page-${route.params.slug}` : 'page-not-found'
 })
+
+const description = page.value?.description
+  || (page.value?.title
+    ? `${page.value.title} — ForgePlay Studio`
+    : 'Page not found on ForgePlay Studio.')
+
+usePageSeo({
+  title: page.value?.title || 'Page Not Found',
+  description,
+  noindex: !page.value,
+})
+
+if (page.value) {
+  useSchemaOrg([
+    defineWebPage({
+      name: page.value.title,
+      description,
+    }),
+  ])
+}
 </script>
 
 <template>

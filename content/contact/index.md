@@ -1,5 +1,6 @@
 ---
 title: Contact Us
+description: Contact ForgePlay Studio to collaborate, partner, or learn more about our games and digital consulting services for businesses.
 ---
 ::page-hero
 ---

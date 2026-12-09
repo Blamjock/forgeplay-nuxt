@@ -8,11 +8,11 @@
     <div class="app-header__wrapper">
       <nav>
       
-      <h1 class="app-header__logo">
-        <NuxtLink to="/">
+      <div class="app-header__logo">
+        <NuxtLink to="/" aria-label="ForgePlay Studio home">
           <AppLogo />
         </NuxtLink>
-      </h1>
+      </div>
 
         <div class="menus">
           <ul class="main-menu">

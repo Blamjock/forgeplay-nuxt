@@ -3,9 +3,22 @@ const route = useRoute()
 const { data: page } = await useAsyncData(route.path, () => {
   return queryCollection('content').path(route.path).first()
 })
-useHead({
-  title: page.value?.title,
+
+const description = page.value?.description
+  || 'Explore ForgePlay Studio games: purposeful titles designed to entertain, educate, and inspire critical thinking.'
+
+usePageSeo({
+  title: page.value?.title || 'Our Games',
+  description,
 })
+
+useSchemaOrg([
+  defineWebPage({
+    '@type': 'CollectionPage',
+    name: page.value?.title || 'Our Games',
+    description,
+  }),
+])
 </script>
 
 <template>
