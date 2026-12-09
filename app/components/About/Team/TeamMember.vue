@@ -32,7 +32,8 @@ defineProps<{
     <div class="image-col grid-area-image">
       <NuxtImg 
         :src="person.image || `/team/${person.slug}.png`" 
-        :alt="person.name"
+        :alt="`${person.name}, ${person.role}`"
+        loading="lazy"
         class="w-full h-auto overflow-hidden"
       />
     </div>

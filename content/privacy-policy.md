@@ -1,6 +1,7 @@
 ---
 title: Privacy Policy
 class: prose-legal
+description: Privacy policy for ForgePlay Studio applications and services — how we collect, use, and protect personal data.
 ---
 
 Lo scopo del presente documento è di informare la persona fisica (di seguito “**Interessato**”) relativamente al trattamento dei suoi dati personali (di seguito “**Dati Personali**”) raccolti dal titolare del trattamento, Massimiliano Ariani, via Ortola 23 54100 - Massa (MS), Codice Fiscale RNAMSM84C07G628P, Partita IVA IT01214730457, indirizzo e-mail massimiliano.ariani@gmail.com, (di seguito “**Titolare**”), tramite il sito web forgeplay.studio e le applicazioni pubblicate da ForgePlay Studio, inclusa TuTam (di seguito, complessivamente, “**Applicazione**”).

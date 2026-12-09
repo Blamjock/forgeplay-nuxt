@@ -1,7 +1,24 @@
 <script setup lang="ts">
+usePageSeo({
+  title: 'ForgePlay Studio',
+  description: siteSeoDefaults.description,
+  useTitleTemplate: false,
+})
+
+useSchemaOrg([
+  defineWebPage({
+    name: 'ForgePlay Studio',
+    description: siteSeoDefaults.description,
+  }),
+  defineWebSite({
+    name: siteSeoDefaults.name,
+    description: siteSeoDefaults.description,
+  }),
+])
 </script>
 <template>
   <main id="main">
+    <h1 class="sr-only">ForgePlay Studio — purposeful video games</h1>
     <HomeHero />
     <section class="relative">
       <BaseGridBg />

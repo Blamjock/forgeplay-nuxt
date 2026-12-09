@@ -1,7 +1,18 @@
 <script lang="ts" setup>
-useHead({
+usePageSeo({
   title: 'Join the Test',
+  description:
+    'Become a ForgePlay Studio beta tester: try our games early, share feedback, and unlock exclusive content.',
+  noindex: true,
 })
+
+useSchemaOrg([
+  defineWebPage({
+    name: 'Join the Test',
+    description:
+      'Become a ForgePlay Studio beta tester: try our games early, share feedback, and unlock exclusive content.',
+  }),
+])
 
 const { data: games } = await useAsyncData('join_test_games', () => {
   return queryCollection('games')

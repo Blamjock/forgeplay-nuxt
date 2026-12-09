@@ -1,5 +1,6 @@
 ---
 title: Our Games
+description: Explore ForgePlay Studio games — purposeful titles designed to entertain, educate, and inspire critical thinking beyond casual play.
 ---
 ::page-hero
 ---

@@ -1,5 +1,6 @@
 ---
 title: About Us
+description: Meet ForgePlay Studio — a team of video game enthusiasts creating games that stimulate critical thinking, creativity, and deliver meaningful messages.
 ---
 ::page-hero
 ---
