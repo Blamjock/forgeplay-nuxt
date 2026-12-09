@@ -24,7 +24,7 @@
           
           <ul>
             <li>
-              <NuxtLink href="https://discord.gg/your-discord-link" target="_blank" rel="noopener noreferrer">
+              <NuxtLink href="https://discord.gg/EvHayMjaUT" target="_blank" rel="noopener noreferrer">
                 <SvgSocial icon-id="discord" />
                 <span class="sr-only">Discord</span>
               </NuxtLink>

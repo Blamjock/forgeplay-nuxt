@@ -28,7 +28,7 @@ export default defineContentConfig({
         platforms: z.array(z.object({
           platform_id: z.string(),
           url: z.string().optional(),
-          platform_name: z.string()
+          platform_name: z.string().optional()
         })).default([]),
         user_rating: z.number().optional(),
         carousel: z.object({

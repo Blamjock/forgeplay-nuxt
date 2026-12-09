@@ -8,18 +8,18 @@ const props = defineProps<{
 const gamesStatus = useState<Record<string, IGameStatus>>('gamesStatus', () => shallowRef({}));
 const gameStatus = computed(() => props.game.game_id  ? gamesStatus.value[props.game.game_id as string] : null);
 const releaseDate = computed(() => {
-  const date = gameStatus.value?.releaseDate || new Date(props.game.release_date || '');
-  if(props.game.show_full_release_date){
-   
-    return date ? date.toLocaleDateString('en-GB', {
+  const date = gameStatus.value?.releaseDate || (props.game.release_date ? new Date(props.game.release_date) : null);
+  if (!date || Number.isNaN(date.getTime())) {
+    return 'TBD';
+  }
+  if (props.game.show_full_release_date) {
+    return date.toLocaleDateString('en-GB', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
-    }) : '';
-  } else {
-    return date.getFullYear() || 'TBD';
+      day: 'numeric',
+    });
   }
-
+  return date.getFullYear() || 'TBD';
 });
 </script>
 
@@ -57,11 +57,20 @@ const releaseDate = computed(() => {
           <h3 class="game-specs-label">Platforms:</h3>
           <ul class="flex flex-wrap gap-2 mt-4">
             <li v-for="platform in game.platforms" :key="platform.platform_id" class=" bg-foreground px-3 py-3 rounded-md text-sm">
-              <NuxtLink :href="platform.url" target="_blank" rel="noopener noreferrer" class="text-black">
+              <NuxtLink
+                v-if="platform.url && platform.url !== '#'"
+                :href="platform.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-black"
+              >
                 <SvgSocial :icon-id="(platform.platform_id as TIconId)" class="inline-block size-8" />
-                <span class="sr-only">{{ platform.platform_id }}</span>
+                <span class="sr-only">{{ platform.platform_name || platform.platform_id }}</span>
               </NuxtLink>
-              
+              <span v-else class="text-black inline-flex" :title="platform.platform_name || platform.platform_id">
+                <SvgSocial :icon-id="(platform.platform_id as TIconId)" class="inline-block size-8" />
+                <span class="sr-only">{{ platform.platform_name || platform.platform_id }}</span>
+              </span>
             </li>
           </ul>
         </div>
