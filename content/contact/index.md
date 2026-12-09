@@ -6,8 +6,7 @@ description: Contact ForgePlay Studio to collaborate, partner, or learn more abo
 ---
 title: Contact Us
 ---
-If you want to collaborate with us, become a partner, learn more about our products or services, or share a proposal, you are in the right place. Our team of Digital Technologies experts offers consulting services for companies across all sectors to support their growth and success.
+Looking to collaborate, partner with us, press inquiry, or share feedback on our games? You’re in the right place.
 
-Please fill out the contact form to request more information and find out how we can help your business achieve its goals. 
-We will get in touch with you as soon as possible to explore the best solutions for your company.
+ForgePlay Studio is an indie game team building purposeful experiences for mobile, PC, and consoles. Tell us about your project or idea and we’ll get back to you as soon as we can.
 ::

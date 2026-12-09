@@ -1,17 +1,16 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
-import { asSitemapCollection } from '@nuxtjs/sitemap/content'
 
 export default defineContentConfig({
   collections: {
-    content: defineCollection(asSitemapCollection({
+    content: defineCollection({
       type: 'page',
       source: '**/*.md',
       schema: z.object({
         class: z.string().default('prose'),
         description: z.string().optional(),
       })
-    })),
-    games: defineCollection(asSitemapCollection({
+    }),
+    games: defineCollection({
       type: 'page',
       source: {include: 'games/*.md', exclude: ['games/index.md']},
       schema: z.object({
@@ -45,7 +44,7 @@ export default defineContentConfig({
           }).optional(),
         }).optional()
       })
-    })),
+    }),
     stats: defineCollection({
       type: 'data',
       source: 'stats/*.yml',

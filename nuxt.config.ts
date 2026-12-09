@@ -51,8 +51,8 @@ export default defineNuxtConfig({
     '/contact': { prerender: true },
     '/games': { prerender: true },
     '/games/**': { prerender: true },
-    '/privacy-policy': { prerender: true },
     '/join-the-test': { prerender: true },
+    '/privacy-policy': { prerender: true },
   },
   site: {
     url: 'https://forgeplay.studio',

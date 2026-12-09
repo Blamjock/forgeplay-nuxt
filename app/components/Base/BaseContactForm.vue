@@ -1,85 +1,113 @@
 <script lang="ts" setup>
-
 const formFeedback = ref({
-    title: "",
-    message: "",
-    status: ""
-});
-const messageSent = ref(false);
-const submitted = ref(false);
-const success = ref(false);
-const handleSubmit = (event:Event) => {
-  console.log(event.target);
-  event.preventDefault();
- 
-  const myForm = event.target;
-  
-  const formData = new FormData(myForm as HTMLFormElement);
+  title: '',
+  message: '',
+  status: '',
+})
+const messageSent = ref(false)
+const submitted = ref(false)
+const success = ref(false)
 
-  const urlSearchParams = new URLSearchParams();
+const handleSubmit = async (event: Event) => {
+  event.preventDefault()
+
+  const myForm = event.target as HTMLFormElement
+  const formData = new FormData(myForm)
+  const urlSearchParams = new URLSearchParams()
+
   formData.forEach((value, key) => {
-    urlSearchParams.append(key, value.toString());
-  });
-  
-  fetch("/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: urlSearchParams.toString()
-  }).then(() => {
-    formFeedback.value.status = "success";
-    formFeedback.value.title = "Thank you for your message!";
-    formFeedback.value.message = "We will get back to you shortly.";
-    messageSent.value = true;
-    success.value = true;
-    
-  }).catch(error => {
-    formFeedback.value.status = "error";
-    formFeedback.value.title = "Oops! Something went wrong.";
-    formFeedback.value.message = error.message;
-    messageSent.value = true;
-    success.value = false;
-  });
-};
+    urlSearchParams.append(key, value.toString())
+  })
+
+  try {
+    const response = await fetch('/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: urlSearchParams.toString(),
+    })
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`)
+    }
+
+    formFeedback.value.status = 'success'
+    formFeedback.value.title = 'Thank you for your message!'
+    formFeedback.value.message = 'We will get back to you shortly.'
+    messageSent.value = true
+    success.value = true
+    myForm.reset()
+  }
+  catch (error) {
+    formFeedback.value.status = 'error'
+    formFeedback.value.title = 'Oops! Something went wrong.'
+    formFeedback.value.message = error instanceof Error
+      ? error.message
+      : 'Please try again later or reach us on Discord.'
+    messageSent.value = true
+    success.value = false
+  }
+}
 </script>
 
 <template>
   <div class="mb-6 relative">
-    <form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" :class="{sent: messageSent, success: success, submitted: submitted}" @submit="handleSubmit">
+    <form
+      name="contact"
+      method="post"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      :class="{ sent: messageSent, success: success, submitted: submitted }"
+      @submit="handleSubmit"
+    >
       <div class="form-group">
         <input type="hidden" name="form-name" value="contact">
+        <p class="hidden">
+          <label>
+            Don’t fill this out if you’re human:
+            <input name="bot-field">
+          </label>
+        </p>
         <label>
           <span>Name*</span>
-          <input type="text" name="name" :placeholder="'Enter your name'" required>
+          <input type="text" name="name" placeholder="Enter your name" required>
         </label>
         <label>
           <span>Email*</span>
-        <input type="email" name="email" placeholder="Enter your email" required>
-      </label>
-       
+          <input type="email" name="email" placeholder="Enter your email" required>
+        </label>
         <label>
-          <span>Object*</span>
-        <input type="text" name="budget" placeholder="What are you writing about?" >
-      </label>
+          <span>Subject*</span>
+          <input type="text" name="subject" placeholder="What are you writing about?" required>
+        </label>
         <label>
           <span>Message*</span>
-        <textarea name="message" placeholder=" "  required/>
-      </label>
+          <textarea name="message" placeholder="Write your message" required />
+        </label>
       </div>
       <div class="form-check">
-        <input type="checkbox" name="privacy" required>
-        <label for="privacy">I've read and accept Forgeplay <NuxtLink to="/privacy">privacy policy</NuxtLink></label>
+        <input id="privacy" type="checkbox" name="privacy" required>
+        <label for="privacy">
+          I've read and accept ForgePlay
+          <NuxtLink to="/privacy-policy">privacy policy</NuxtLink>
+        </label>
       </div>
       <div class="text-center">
-        <button class="btn" :disabled="submitted && success" @click="submitted = true" >Send Message</button>
+        <button class="btn" type="submit" :disabled="submitted && success" @click="submitted = true">
+          Send Message
+        </button>
       </div>
-      
     </form>
-    <div v-if="formFeedback.status" class="form-feedback p-6 text-center mt-10" :class="[formFeedback.status]">
-     <h2 class="text-2xl xl:text-3xl">{{ formFeedback.title }}</h2>
-     <p>{{ formFeedback.message }}</p>
+    <div
+      v-if="formFeedback.status"
+      class="form-feedback p-6 text-center mt-10"
+      :class="[formFeedback.status]"
+    >
+      <h2 class="text-2xl xl:text-3xl">
+        {{ formFeedback.title }}
+      </h2>
+      <p>{{ formFeedback.message }}</p>
     </div>
   </div>
-  
 </template>
 
 <style scoped>
