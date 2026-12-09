@@ -17,14 +17,14 @@ withDefaults(defineProps<ICoverCardProps>(), {
     <NuxtLink v-if="url" :to="url" class="cover-card-content">
       <slot />
       <div class="cover-image_wrapper" :class="{'bg-neutral-700/70': !image}">
-        <NuxtImg v-if="image" :src="image" alt="" class="cover-image" />
+        <NuxtImg v-if="image" :src="image" :alt="`${title} cover`" class="cover-image" />
       </div>
       <h3 class="cover-title">{{ title }} <ArrowRight :size="32" :stroke-width="1" /> </h3>
     </NuxtLink>
     <div v-else class="cover-card-content">
       <slot />
       <div class="cover-image_wrapper">
-        <NuxtImg v-if="image" :src="image" alt="" class="cover-image" />
+        <NuxtImg v-if="image" :src="image" :alt="`${title} cover`" class="cover-image" />
       </div>
       
       <h3 class="cover-title">{{ title }}</h3>

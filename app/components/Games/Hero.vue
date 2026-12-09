@@ -52,8 +52,7 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
         <NuxtImg
         :src="`/games/${game.game_id}${game.hero_image}`"
         class="hero-image"
-        alt=""
-        
+        :alt="`${game.name} key art`"
         sizes="md:50vw lg:600px"
         />
       </div>
