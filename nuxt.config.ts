@@ -10,7 +10,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   image: {
-    provider: 'netlify',
+    // Netlify Image CDN only works on Netlify; use ipx for local/preview so NuxtImg loads.
+    provider: process.env.NETLIFY ? 'netlify' : 'ipx',
     format: ['avif', 'webp'],
     quality: 80,
     alias: {
