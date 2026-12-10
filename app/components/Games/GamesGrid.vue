@@ -40,25 +40,30 @@ if (data.value) {
   <div class="grid grid-cols-1 gap-10 xl:gap-16">
     
       <div v-for="game in data" v-show="gamesStatus[game.game_id]?.status_id === currentFilter || currentFilter === 'all'" :key="game.game_id" >
-        <div class="card">
-          <div class="flex p-20 gap-16">
-            
+        <div class="card game-list-card overflow-hidden">
+          <div class="game-list-card__layout">
             <BaseCopyBlock
-          :kicker="gamesStatus[game.game_id]?.status"
-          :title="game.title"
-          cta-label="Game details"
-          :cta-url="game.path"
-          class="basis-5/12"
-          >
-          <p class="mb-10">
-            {{ game.description || 'No description available.' }}
-          </p>
-        </BaseCopyBlock>
-            
-        
+              :kicker="gamesStatus[game.game_id]?.status"
+              :title="game.title"
+              cta-label="Game details"
+              :cta-url="game.path"
+              stacked
+              class="game-list-card__copy min-w-0 w-full"
+            >
+              <p class="mb-6 sm:mb-10">
+                {{ game.description || 'No description available.' }}
+              </p>
+            </BaseCopyBlock>
 
-
-            <NuxtImg :src="`/games/${game.game_id}${game.cover_image}`" :alt="`${game.name || game.title} cover art`" width="600" height="350" loading="lazy" class="rounded-lg drop-shadow-md border-4 border-orange object-cover aspect-video" />
+            <NuxtImg
+              :src="`/games/${game.game_id}${game.cover_image}`"
+              :alt="`${game.name || game.title} cover art`"
+              width="600"
+              height="350"
+              sizes="100vw md:80vw xl:50vw"
+              loading="lazy"
+              class="game-list-card__image"
+            />
           </div>
         </div>
         
@@ -77,4 +82,20 @@ if (data.value) {
   }
 }
 
+.game-list-card {
+  /* Card default child padding is too large beside a fixed-width image on mobile */
+  & > .game-list-card__layout {
+    @apply flex flex-col xl:flex-row xl:items-center gap-6 sm:gap-8 xl:gap-12
+      p-4 sm:p-6 md:p-8 xl:p-10 min-w-0 w-full;
+  }
+}
+
+.game-list-card__copy {
+  @apply min-w-0 w-full xl:basis-5/12 xl:max-w-[42%] shrink;
+}
+
+.game-list-card__image {
+  @apply w-full max-w-full min-w-0 h-auto rounded-lg drop-shadow-md border-4 border-orange
+    object-cover aspect-video xl:flex-1;
+}
 </style>

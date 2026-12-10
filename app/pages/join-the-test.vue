@@ -62,31 +62,33 @@ const { data: games } = await useAsyncData('join_test_games', () => {
           <article
             v-for="game in games"
             :key="game.game_id"
-            class="card glass p-6 flex flex-col gap-4"
+            class="card glass min-w-0"
           >
-            <div class="flex items-center gap-4">
-              <NuxtImg
-                :src="`/games/${game.game_id}${game.icon}`"
-                :alt="game.name"
-                class="size-14 rounded-xl border border-foreground"
-                width="56"
-                height="56"
-              />
-              <div>
-                <h2 class="text-xl font-display text-yellow">
-                  {{ game.name }}
-                </h2>
-                <p v-if="game.genre" class="text-sm uppercase tracking-widest text-orange">
-                  {{ game.genre }}
-                </p>
+            <div class="flex flex-col gap-4 min-w-0">
+              <div class="flex items-center gap-4 min-w-0">
+                <NuxtImg
+                  :src="`/games/${game.game_id}${game.icon}`"
+                  :alt="game.name"
+                  class="size-14 shrink-0 rounded-xl border border-foreground"
+                  width="56"
+                  height="56"
+                />
+                <div class="min-w-0 flex-1">
+                  <h2 class="text-xl font-display text-yellow break-words">
+                    {{ game.name }}
+                  </h2>
+                  <p v-if="game.genre" class="text-sm uppercase tracking-widest text-orange break-words">
+                    {{ game.genre }}
+                  </p>
+                </div>
               </div>
+              <p class="text-sm sm:text-base grow">
+                {{ game.description }}
+              </p>
+              <NuxtLink class="btn btn-ghost self-start max-w-full" :to="game.path">
+                <span class="truncate">Discover {{ game.name }}</span>
+              </NuxtLink>
             </div>
-            <p class="text-sm sm:text-base grow">
-              {{ game.description }}
-            </p>
-            <NuxtLink class="btn btn-ghost self-start" :to="game.path">
-              Discover {{ game.name }}
-            </NuxtLink>
           </article>
         </div>
 
