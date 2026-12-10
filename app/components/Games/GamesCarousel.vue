@@ -107,13 +107,15 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   }
 }
 .embla__thumbnails {
-  @apply flex-shrink-0;
+  @apply flex-shrink-0 overflow-hidden max-w-full;
 }
 .embla__thumbnails .embla__slide {
   @apply opacity-30 min-w-0 transition-opacity duration-300;
   flex-basis: 25%;
+  max-width: 25%;
   &:is(.embla__vertical .embla__slide) {
     flex-basis: auto;
+    max-width: none;
     max-height: calc(var(--vertical-size) / 4);
   }
   

@@ -8,14 +8,14 @@
     }
   }
   .section-title {
-    @apply text-xl font-bold md:text-[2.5rem] text-foreground leading-tight drop-shadow-lg text-shadow-brown-950/50;
+    @apply text-xl font-bold md:text-[2.5rem] text-foreground leading-tight drop-shadow-lg text-shadow-brown-950/50 max-w-full break-words;
     .highlight & {
-      @apply text-2xl/none mt-2 md:text-[4rem];
+      @apply text-2xl/none mt-2 md:text-[clamp(2.25rem,6vw,4rem)];
     }
   }
   .page-title {
     --text-stroke: clamp(1px, 0.02em, 2px);
-    @apply text-5xl font-bold sm:text-8xl/none uppercase text-transparent text-shadow-lg text-shadow-brown-950/10 leading-none;
+    @apply text-[clamp(2.25rem,12vw,3rem)] font-bold sm:text-8xl/none uppercase text-transparent text-shadow-lg text-shadow-brown-950/10 leading-none max-w-full;
 
     -webkit-text-stroke: var(--text-stroke) white;
     &::first-line {

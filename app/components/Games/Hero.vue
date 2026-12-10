@@ -45,8 +45,8 @@ const gameStatus = computed(() =>
         height="80"
         loading="eager"
         />
-        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-1/2">{{ game.name }}</component>
-        <p class="text-lg mb-10 flex items-center gap-2"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> /  <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
+        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}</component>
+        <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
         </div>
@@ -86,20 +86,24 @@ const gameStatus = computed(() =>
   .hero-image {
     @apply h-full w-1/2 ml-auto relative;
 
-    z-index: 10;
+    z-index: 5;
     img{
       @apply object-contain object-bottom-right w-full h-auto absolute bottom-0 translate-y-[5%] max-h-full;
     }
   }
+  /* Keep key art off narrow tablets so titles (e.g. Folklory) are not clipped */
   .hero-image-wrapper {
-    @apply absolute inset-0 max-md:hidden wrapper-grid items-end justify-end pointer-events-none pb-[2.75%];
+    @apply absolute inset-0 max-lg:hidden wrapper-grid items-end justify-end pointer-events-none pb-[2.75%];
   }
   .icon {
     @apply border-2 border-foreground rounded-xl;
   }
   .hero-content {
-    @apply h-full flex flex-col justify-center gap-4 relative;
+    @apply h-full flex flex-col justify-center gap-4 relative min-w-0 max-w-full z-10 lg:max-w-[58%] xl:max-w-[52%];
     filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.5));
+  }
+  .hero-meta {
+    @apply min-w-0 max-w-full;
   }
   & + * {
     @apply -mt-[3%];
