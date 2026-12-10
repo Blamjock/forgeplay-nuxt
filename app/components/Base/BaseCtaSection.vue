@@ -5,9 +5,13 @@ const props = defineProps<{
   ctaLabel: string;
   ctaUrl: string;
   bgImage?: string;
+  bgImageMobile?: string;
 }>();
 const sectionBg = computed(() => {
   return props.bgImage ? `url(${props.bgImage})` : '';
+});
+const sectionBgMobile = computed(() => {
+  return props.bgImageMobile ? `url(${props.bgImageMobile})` : sectionBg.value;
 });
 </script>
 
@@ -39,9 +43,16 @@ const sectionBg = computed(() => {
 <style scoped>
 .cta-section {
   --section-bg: v-bind(sectionBg);
+  --section-bg-mobile: v-bind(sectionBgMobile);
   background-image: var(--section-bg);
   background-size: cover;
   background-position: center;
   padding-block: 2.75rem;
+}
+
+@media (max-width: 767px) {
+  .cta-section {
+    background-image: var(--section-bg-mobile);
+  }
 }
 </style>
