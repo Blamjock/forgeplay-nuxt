@@ -76,6 +76,13 @@
     --content-grid-px: 1rem;
   }
 }
+
+/* Prevent accidental horizontal scroll from carousels/marquees/bleed elements */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
 @supports (width: round(0.02em, 1px)) {
   :root {
     --dynamic-stroke-width: round(0.02em, 1px);

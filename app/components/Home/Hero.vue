@@ -71,9 +71,13 @@ const { data } = await useAsyncData('hero_games', () => {
     gap: 0.5rem;
   }
   .embla__dot {
-    
+      /* Visual size kept small; padding expands tap target to ~44px */
       width: 0.75rem;
       height: 0.75rem;
+      padding: 1rem;
+      margin: -1rem;
+      box-sizing: content-box;
+      background-clip: content-box;
       border-radius: 100vw;
       background-color: var(--color-foreground);
       transition: all 0.3s ease;
