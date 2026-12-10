@@ -64,7 +64,8 @@ useSchemaOrg([
       title="Help us make our games better"
       cta-label="Join the test"
       cta-url="/join-the-test"
-      bg-image="/images/footer-bg.jpg">
+      bg-image="/images/footer-bg.jpg"
+      bg-image-mobile="/images/footer-bg-mobile.jpg">
       <p class="sm:text-lg mb-10">
         Want to try our games? 
         <br>Choose the games you like the most and help us make our games better.
