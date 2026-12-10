@@ -105,19 +105,29 @@
     @apply w-52 sm:w-3xs;
   }
   .menus {
-    @apply flex items-center gap-8;
+    @apply flex items-center gap-3 sm:gap-8;
     
   }
   ul{
-    @apply flex items-center gap-4;
+    @apply flex items-center gap-1 sm:gap-4;
     &.main-menu {
-      @apply text-sm sm:text-lg font-display uppercase gap-6 sm:gap-10;
+      @apply text-sm sm:text-lg font-display uppercase gap-1 sm:gap-10;
      
+    }
+    /* Header social icons: enlarge hit area on small screens */
+    &:not(.main-menu) a {
+      @apply inline-flex items-center justify-center min-w-11 min-h-11 sm:min-w-0 sm:min-h-0 p-2 sm:p-0;
     }
   }
   .main-menu {
+    a:not(.btn) {
+      @apply inline-flex items-center justify-center min-h-11 px-3 py-2;
+    }
+    .btn.responsive {
+      @apply min-h-11;
+    }
     @media (max-width: 1024px) {
-        @apply fixed bottom-0 left-0 right-0 bg-background z-20 justify-center p-2 py-4;
+        @apply fixed bottom-0 left-0 right-0 bg-background z-20 justify-center gap-1 p-2 py-3;
         &::before {
       @apply absolute inset-x-0 bg-yellow h-1 bg-gradient-to-r from-yellow  to-orange -top-1;
 

@@ -83,7 +83,7 @@
       }
     }
     &.responsive {
-      @apply max-sm:text-sm max-sm:px-3 max-sm:py-2 max-sm:rounded-lg max-md:text-base max-md:px-4 max-md:py-3;
+      @apply max-sm:text-sm max-sm:px-3 max-sm:py-2.5 max-sm:rounded-lg max-md:text-base max-md:px-4 max-md:py-3 min-h-11;
     }
   }
   .card {

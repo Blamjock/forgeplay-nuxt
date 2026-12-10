@@ -25,7 +25,7 @@ const releaseDate = computed(() => {
 
 <template>
   <div class="games-specs card">
-    <div class="w-full pt-0 p-10">
+    <div class="w-full min-w-0 pt-0 px-4 pb-6 sm:p-10 sm:pt-0">
       <h2 class="game-specs-title">
         <NuxtImg src="/images/icons/chest.svg" alt="" class="size-10" />
         Specs
@@ -84,30 +84,30 @@ const releaseDate = computed(() => {
 
 .games-specs {
   container-type: normal;
-  @apply w-full max-w-max max-lg:max-w-prose lg:sticky lg:top-20;
+  @apply w-full max-w-full max-lg:max-w-prose lg:max-w-max lg:sticky lg:top-20 min-w-0;
 
   .game-specs-title {
-    @apply text-2xl text-background bg-gradient-to-br from-neutral-200 to-neutral-300 px-4 py-2 rounded-lg -translate-y-1/2 relative flex items-center gap-2 w-full max-lg:max-w-48 font-display uppercase tracking-widest;
+    @apply text-2xl text-background bg-gradient-to-br from-neutral-200 to-neutral-300 px-4 py-2 rounded-lg -translate-y-1/2 relative flex items-center gap-2 w-full max-w-full max-lg:max-w-48 font-display uppercase tracking-widest;
   }
   .game-specs-content {
-    @apply lg:w-max grid gap-8  items-start;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    @apply w-full min-w-0 lg:w-max grid gap-8 items-start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   }
   .game-specs-list {
-    @apply flex flex-col gap-2 sm:max-lg:flex-row flex-wrap gap-x-6;
+    @apply flex flex-col gap-2 sm:max-lg:flex-row flex-wrap gap-x-6 min-w-0;
   }
   .game-specs-item {
-    @apply grid grid-cols-2 gap-4 max-lg:w-max;
-    grid-template-columns: max-content 1fr;
+    @apply grid gap-x-4 gap-y-1 min-w-0 w-full max-w-full;
+    grid-template-columns: max-content minmax(0, 1fr);
   }
   .game-specs-label {
     @apply text-yellow shrink-0;
   }
   .game-specs-value {
-    @apply text-right shrink-0;
+    @apply text-right min-w-0 break-words;
   }
   .game-specs-platforms {
-    @apply shrink-0;
+    @apply shrink-0 min-w-0;
   }
 }
 </style>
