@@ -1,10 +1,17 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite"
 export default defineNuxtConfig({
+  // @netlify/edge-functions-dev starts Deno with `deno eval --allow-scripts`,
+  // which Deno rejects; the unhandled error restarts nuxt dev in a loop (HTTP 503).
+  // This site has no Netlify Edge Functions, so disable local emulation.
+  netlify: {
+    edgeFunctions: { enabled: false },
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   image: {
-    provider: 'netlify',
+    // Netlify Image CDN only works on Netlify; use ipx for local/preview so NuxtImg loads.
+    provider: process.env.NETLIFY ? 'netlify' : 'ipx',
     format: ['avif', 'webp'],
     quality: 80,
     alias: {
