@@ -6,10 +6,13 @@ export default defineSitemapEventHandler(async (event) => {
     .select('path', 'name', 'game_id')
     .all()
 
-  return games.map(game => asSitemapUrl({
-    loc: game.path,
-    // Game pages are primary landing destinations
-    priority: 0.8,
-    changefreq: 'weekly',
-  }))
+  return games.map((game) => {
+    const path = game.path?.endsWith('/') ? game.path : `${game.path}/`
+    return asSitemapUrl({
+      loc: path,
+      // Game pages are primary landing destinations
+      priority: 0.8,
+      changefreq: 'weekly',
+    })
+  })
 })

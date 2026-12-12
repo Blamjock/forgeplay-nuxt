@@ -9,6 +9,8 @@ export default defineNuxtConfig({
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  // Match LiteSpeed static hosting: directories are served as /path/ and bare /path 301s to /path/.
+  trailingSlash: true,
   image: {
     // Netlify Image CDN only works on Netlify; use ipx for local/preview so NuxtImg loads.
     provider: process.env.NETLIFY ? 'netlify' : 'ipx',
@@ -54,12 +56,12 @@ export default defineNuxtConfig({
   ],
   routeRules: {
     '/': { prerender: true },
-    '/about': { prerender: true },
-    '/contact': { prerender: true },
-    '/games': { prerender: true },
+    '/about/': { prerender: true },
+    '/contact/': { prerender: true },
+    '/games/': { prerender: true },
     '/games/**': { prerender: true },
-    '/join-the-test': { prerender: true },
-    '/privacy-policy': { prerender: true },
+    '/join-the-test/': { prerender: true },
+    '/privacy-policy/': { prerender: true },
   },
   site: {
     url: 'https://forgeplay.studio',
@@ -67,6 +69,7 @@ export default defineNuxtConfig({
     description:
       'ForgePlay Studio creates purposeful video games that stimulate critical thinking, creativity, and deliver meaningful messages beyond entertainment.',
     defaultLocale: 'en',
+    trailingSlash: true,
   },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
@@ -111,8 +114,14 @@ export default defineNuxtConfig({
   },
   sitemap: {
     autoLastmod: true,
+    // Avoid auto-discovered _ipx image locs (were double-escaped as &amp;amp; in XML).
+    discoverImages: false,
+    discoverVideos: false,
     exclude: [
       '/join-the-test',
+      '/join-the-test/',
+      '/200.html',
+      '/404.html',
     ],
     sources: [
       '/api/__sitemap__/urls',
@@ -120,6 +129,12 @@ export default defineNuxtConfig({
   },
   robots: {
     sitemap: 'https://forgeplay.studio/sitemap.xml',
+    // Content SQL dumps and SPA shells are crawlable artifacts, not landing pages.
+    disallow: [
+      '/__nuxt_content',
+      '/200.html',
+      '/404.html',
+    ],
   },
   schemaOrg: {
     identity: {
