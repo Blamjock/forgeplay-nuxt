@@ -16,8 +16,10 @@ export default defineContentConfig({
       schema: z.object({
         hero_image: z.string(),
         hero_bg: z.string(),
+        hero_bg_sharp: z.boolean().default(false),
         icon: z.string(),
         name: z.string(),
+        subtitle: z.string().optional(),
         game_id: z.string(),
         description: z.string().optional(),
         cover_image: z.string().optional(),

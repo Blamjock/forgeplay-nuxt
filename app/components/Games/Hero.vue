@@ -23,7 +23,7 @@ const gameStatus = computed(() =>
 </script>
 
 <template>
-  <div class="hero">
+  <div class="hero" :class="{ 'hero--clear': game.hero_bg_sharp }">
     
     <div class="hero-wrapper">
       <NuxtImg
@@ -45,7 +45,7 @@ const gameStatus = computed(() =>
         height="80"
         loading="eager"
         />
-        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}</component>
+        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
@@ -82,6 +82,14 @@ const gameStatus = computed(() =>
   .hero-bg {
     @apply absolute inset-0 object-cover object-center w-full h-full blur-sm opacity-70;
     z-index: -1;
+  }
+  &.hero--clear {
+    .hero-wrapper::before {
+      background: linear-gradient(90deg, rgb(4 4 4 / 70%) 0%, rgb(4 4 4 / 28%) 46%, transparent 70%);
+    }
+    .hero-bg {
+      @apply blur-none opacity-100;
+    }
   }
   .hero-image {
     @apply h-full w-1/2 ml-auto relative;
