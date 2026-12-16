@@ -18,6 +18,7 @@ export default defineContentConfig({
         hero_bg: z.string(),
         icon: z.string(),
         name: z.string(),
+        subtitle: z.string().optional(),
         game_id: z.string(),
         description: z.string().optional(),
         cover_image: z.string().optional(),

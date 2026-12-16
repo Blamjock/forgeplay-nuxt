@@ -45,7 +45,7 @@ const gameStatus = computed(() =>
         height="80"
         loading="eager"
         />
-        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}</component>
+        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
