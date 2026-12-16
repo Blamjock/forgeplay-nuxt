@@ -23,7 +23,7 @@ const gameStatus = computed(() =>
 </script>
 
 <template>
-  <div class="hero">
+  <div class="hero" :class="{ 'hero--clear': game.hero_bg_sharp }">
     
     <div class="hero-wrapper">
       <NuxtImg
@@ -82,6 +82,14 @@ const gameStatus = computed(() =>
   .hero-bg {
     @apply absolute inset-0 object-cover object-center w-full h-full blur-sm opacity-70;
     z-index: -1;
+  }
+  &.hero--clear {
+    .hero-wrapper::before {
+      background: linear-gradient(90deg, rgb(4 4 4 / 70%) 0%, rgb(4 4 4 / 28%) 46%, transparent 70%);
+    }
+    .hero-bg {
+      @apply blur-none opacity-100;
+    }
   }
   .hero-image {
     @apply h-full w-1/2 ml-auto relative;
