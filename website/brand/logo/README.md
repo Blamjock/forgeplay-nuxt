@@ -1,44 +1,28 @@
-# Polltail · Laser Chicken — Logo (v3)
+# ForgePlay — `laser-chickens` site pack
 
-Canonical public brand name: **Polltail** (subtitle: **Laser Chicken**).
-Never use *Polltales* or *Laser Chiken* in public-facing assets (`LaserChiken` remains only in Unity `ProjectSettings.asset`).
+Drop-in assets for the Polltail (Laser Chicken) game page on ForgePlay
+(`public/images/games/laser-chickens/`). Brand: **Polltail** · subtitle **Laser Chicken**.
 
-Style reference: the GTA Vice City title, reworked with our own artwork and the game's original home logo
-(`LaserChiken/Assets/_LaserChicken/Textures/newIntro/intro_9.png`):
+| Role | File | Size | Source |
+|------|------|------|--------|
+| Icon (canonical) | `icon.png` | 1024×1024 PNG | Same as `icon-c-tight.png` (full title, tight) |
+| Icon A | `icon-a-plum.png` | 1024×1024 PNG | Full title on deep plum |
+| Icon B | `icon-b-home.png` | 1024×1024 PNG | Full title over home-sky crop |
+| Icon C | `icon-c-tight.png` | 1024×1024 PNG | Full title, tighter fill |
+| Logo | `logo.png` | 2368×947 PNG | `marketing/brand/logo/polltail_logo_hero.png` |
+| Hero bg | `hero-bg-detail.jpg` | 1280×720 JPEG | `marketing/layers/backgrounds/bg_match.png` |
+| Key art | `hero-image.png` | 547×900 PNG | ForgePlay keyart crop `keyart_v1_forgeplay_hero_image_640x1024.png` |
+| Cover | `cover.jpg` | 1280×720 JPEG | Logo over `bg_menu.png` |
+| Slide 1 | `composed/meet-the-flock-no-weapons.jpg` | 1920×1080 JPEG | WEB_06 cast, no weapons, no text |
+| Slide 2 | `composed/roster-no-weapons.jpg` | 1920×1080 JPEG | WEB_07 roster, no weapons, no text |
+| Slide 3 | `composed/combat/gameplay-WEB_02.jpg` | 1920×1080 JPEG | WEB_02 combat with weapons, no text |
+| Slide 4 | `composed/portals-read-the-arc.jpg` | 1920×1080 JPEG | WEB_04A arc with weapons, no text |
 
-- **`POLLTAIL`**: clean pixel letters in the spirit of the `PORTALS` home logo, pale lavender with a pixel bevel, a dark plum drop extrusion and a soft pink glow.
-- **The `O`**: a pixel-art interdimensional portal: a pink/violet oval ring around a swirling 4-arm vortex with a white-hot core, dark gaps between the arms and a few stars. No metal, no characters.
-- **`LASER CHICKEN`**: the original brush lettering at subtitle size, rendered as a pink neon sign.
-- **Underline**: a straight pink neon stroke following the subtitle's slant.
+Slides omit the `04_text` layer so the site can put copy in accessible HTML
+([campaign.tsv](../../copywriting/campaign.tsv): Meet the flock, Ten identities, A midair showdown, Read the arc).
 
-## Title typography
-
-- One cap height (14 grid units) and one baseline for every letter.
-- Vertical stems 3 units, horizontal bars 2 units, since horizontals read heavier at the same weight.
-- The round portal `O` overshoots the cap height slightly above and below so it doesn't look smaller.
-- `P`'s bowl closes just above the middle, `A`'s crossbar sits just below it.
-- Optical spacing between letters, not equal pixel gaps; `T`'s bar is kerned over `L`'s foot.
-
-Regenerate all outputs with:
+Regenerate with:
 
 ```bash
-python3 -B marketing/templates/brand_logo.py
+python3 -B marketing/templates/gen_forgeplay_pack.py
 ```
-
-## Outputs (transparent RGBA unless noted)
-
-- `polltail_logo_hero.png` (`2400×1000`): full lockup for key art, social, web, trailers.
-- `polltail_logo_main_menu.png` (`1280×534`): same lockup at Unity UI scale. Also written to
-  `LaserChiken/Assets/_LaserChicken/Graphics/UI/polltail_logo_pixel.png`, which is the `Logo` sprite in `Chicken Main Menu.unity`.
-- `polltail_wordmark.png`: `POLLTAIL` alone.
-- `polltail_subtitle_neon.png`: `LASER CHICKEN` neon plus underline.
-- `layers/{01_polltail,02_subtitle_neon,03_underline_neon}.png` (`2400×1000`): aligned layers for animation.
-- `logo-system-v3.png` (`1920×1080`, RGB): overview on the home background, on dark, and per layer.
-
-## Colours
-
-- `#FAEEFF` → `#D6A8EE` title lavender gradient
-- `#3A0E48` title extrusion, `#180622` outline
-- `#FF40C8` neon pink
-- Portal ring `#FF78E1` / `#B040F0`
-- Vortex `#FFF0FF` core, `#FFAAF0` / `#FF5AD7` / `#AA3CEB` / `#4E168C` arms, void `#100422`
