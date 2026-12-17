@@ -69,7 +69,7 @@ const { data: games } = await useAsyncData('join_test_games', () => {
                 <NuxtImg
                   :src="`/games/${game.game_id}${game.icon}`"
                   :alt="game.name"
-                  class="size-14 shrink-0 rounded-xl border border-foreground"
+                  class="size-14 shrink-0 rounded-xl border border-foreground object-contain"
                   width="56"
                   height="56"
                 />
