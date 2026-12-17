@@ -16,10 +16,16 @@ import Autoplay from 'embla-carousel-autoplay'
     return emblaApi.value ? emblaApi.value.slideNodes() : [];
   });
   
-const { data } = await useAsyncData('hero_games', () => {
-  return queryCollection('games').limit(3)
+const { data } = await useAsyncData('hero_games', async () => {
+  const games = await queryCollection('games')
     .select('title', 'path', 'game_id', 'hero_image', 'hero_bg', 'icon', 'logo', 'name', 'subtitle', 'genre', 'release_date')
-    .all();
+    .all()
+  const order = ['laser-chickens', 'last-whisper', 'tutam', 'shattered-iron']
+  const byId = new Map(games.map(game => [game.game_id, game]))
+  return order.flatMap(id => {
+    const game = byId.get(id)
+    return game ? [game] : []
+  })
 });
 
 </script>
