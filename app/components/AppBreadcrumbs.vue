@@ -2,13 +2,14 @@
 import { ChevronRightIcon } from 'lucide-vue-next';
 
 const items = useBreadcrumbItems();
+const currentLabel = useState<string | null>('breadcrumb-current-label', () => null)
 </script>
 
 <template>
   <nav aria-label="Breadcrumbs" class="app-breadcrumbs">
   <ul>
     <li v-for="(item, key) in items" :key="key" class="app-breadcrumbs__item">
-      <NuxtLink v-bind="item">{{ item.label }}</NuxtLink>
+      <NuxtLink v-bind="item">{{ item.current && currentLabel ? currentLabel : item.label }}</NuxtLink>
       <ChevronRightIcon v-if="!item.current" class="app-breadcrumbs__separator"/>
       
     </li>
