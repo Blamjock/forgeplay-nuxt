@@ -37,7 +37,7 @@ const gameStatus = computed(() =>
       densities="1x"
       />
       <div class="hero-content">
-        <NuxtImg 
+        <NuxtImg
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
         :alt="`${game.name} icon`"
@@ -45,7 +45,17 @@ const gameStatus = computed(() =>
         height="80"
         loading="eager"
         />
-        <component :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
+        <component v-if="game.logo" :is="isGamePage ? 'h1' : 'h2'" class="hero-logo">
+          <NuxtImg
+            :src="`/games/${game.game_id}${game.logo}`"
+            :alt="game.subtitle ? `${game.name} ${game.subtitle}` : game.name"
+            width="960"
+            height="384"
+            loading="eager"
+            densities="1x"
+          />
+        </component>
+        <component v-else :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
@@ -105,6 +115,12 @@ const gameStatus = computed(() =>
   }
   .icon {
     @apply border-2 border-foreground rounded-xl;
+  }
+  .hero-logo {
+    @apply m-0 w-full max-w-[34rem];
+    img {
+      @apply block h-auto w-full;
+    }
   }
   .hero-content {
     @apply h-full flex flex-col justify-center gap-4 relative min-w-0 max-w-full z-10 lg:max-w-[58%] xl:max-w-[52%];
