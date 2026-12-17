@@ -40,10 +40,9 @@ const gameStatus = computed(() =>
         <NuxtImg
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
-        :class="{ 'icon--name': game.logo }"
         :alt="`${game.name} icon`"
-        :width="game.logo ? 640 : 80"
-        :height="game.logo ? 156 : 80"
+        width="80"
+        height="80"
         loading="eager"
         />
         <component v-if="game.logo" :is="isGamePage ? 'h1' : 'h2'" class="hero-logo">
@@ -116,9 +115,6 @@ const gameStatus = computed(() =>
   }
   .icon {
     @apply border-2 border-foreground rounded-xl;
-  }
-  .icon--name {
-    @apply h-auto w-full max-w-xs border-0 bg-transparent rounded-none;
   }
   .hero-logo {
     @apply m-0 w-full max-w-[34rem];
