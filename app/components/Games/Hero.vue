@@ -38,7 +38,6 @@ const gameStatus = computed(() =>
       />
       <div class="hero-content">
         <NuxtImg
-        v-if="!game.logo"
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
         :alt="`${game.name} icon`"
