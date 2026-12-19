@@ -5,14 +5,30 @@ import { watchOnce } from '@vueuse/core';
 
   const {carousel, gameId} = defineProps<{carousel: GamesCollectionItem['carousel'], gameId: GamesCollectionItem['id'] }>();
   const selectedIndex = ref<number>(0);
+  const root = ref<HTMLElement | null>(null);
   const [emblaMainRef, emblaMainApi] = emblaCarouselVue(carousel?.options);
   const [emblaThumbnailRef, emblaThumbnailApi] = emblaCarouselVue(carousel?.options);
+
+  function slideSrc(url: string) {
+    return `/images/games/${gameId}${url}`
+  }
+
+  function pauseHiddenVideos() {
+    const videos = root.value?.querySelectorAll('video') ?? []
+    videos.forEach((video) => {
+      const slide = video.closest('.embla__slide')
+      const index = slide ? Number((slide as HTMLElement).dataset.index) : -1
+      if (index !== selectedIndex.value)
+        video.pause()
+    })
+  }
 
   function onSelect() {
   if (!emblaMainApi.value || !emblaThumbnailApi.value)
     return
   selectedIndex.value = emblaMainApi.value.selectedScrollSnap()
   emblaThumbnailApi.value.scrollTo(emblaMainApi.value.selectedScrollSnap())
+  pauseHiddenVideos()
 }
 
 function onThumbClick(index: number) {
@@ -35,11 +51,22 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
 </script>
 
 <template>
-  <div v-if="carousel?.slides && carousel?.slides?.length > 0"  class="embla" :class="{'embla__vertical': carousel?.options?.axis === 'y'}">
+  <div v-if="carousel?.slides && carousel?.slides?.length > 0" ref="root" class="embla" :class="{'embla__vertical': carousel?.options?.axis === 'y'}">
     <div ref="emblaMainRef" class="embla__viewport">
       <div class="embla__container">
-        <div v-for="(slide, index) in carousel?.slides" :key="`slide-${index}`" class="embla__slide">
+        <div v-for="(slide, index) in carousel?.slides" :key="`slide-${index}`" class="embla__slide" :data-index="index">
+          <video
+            v-if="slide.type === 'video'"
+            class="embla__image embla__video"
+            :src="slideSrc(slide.url)"
+            :poster="slide.poster ? slideSrc(slide.poster) : undefined"
+            :aria-label="slide.alt || 'Trailer'"
+            controls
+            playsinline
+            preload="metadata"
+          />
           <NuxtImg
+            v-else
             :src="`/games/${gameId}${slide.url}`"
             class="embla__image"
             :alt="slide.alt || `Gameplay screenshot ${index + 1}`"
@@ -60,7 +87,7 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
         
         >
           <NuxtImg
-            :src="`/games/${gameId}${slide.url}`"
+            :src="`/games/${gameId}${slide.type === 'video' && slide.poster ? slide.poster : slide.url}`"
             class="embla__image"
             :alt="slide.alt ? `${slide.alt} thumbnail` : `Screenshot ${index + 1} thumbnail`"
             loading="lazy"
@@ -132,5 +159,8 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   &:is(.embla__vertical .embla__image) {
     @apply h-full w-auto;
   }
+}
+.embla__video {
+  @apply bg-black aspect-video;
 }
 </style>

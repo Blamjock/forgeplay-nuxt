@@ -6,7 +6,11 @@ import type { GamesCollectionItem } from '@nuxt/content';
 const props = defineProps<{game:Partial<GamesCollectionItem>}>();
   
 const route = useRoute();  
-const isGamePage = route.params.game_id !== undefined && route.params.game_id === props.game.game_id;
+const isGamePage = computed(() => {
+  const current = route.path.replace(/\/$/, '')
+  const gamePath = props.game.path?.replace(/\/$/, '')
+  return Boolean(gamePath && current === gamePath)
+})
 const gamesStatus = useState<Record<string, IGameStatus>>('gamesStatus', () => shallowRef({}));
 
 if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {    
