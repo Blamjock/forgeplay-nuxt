@@ -69,7 +69,16 @@ const gameStatus = computed(() =>
     </div>
     <div class="hero-image-wrapper">
       <div class="hero-image">
+        <img
+        v-if="game.game_id === 'candy-math-land'"
+        :src="`/images/games/${game.game_id}${game.hero_image}`"
+        class="hero-image"
+        :alt="`${game.name} key art`"
+        loading="eager"
+        fetchpriority="high"
+        />
         <NuxtImg
+        v-else
         :src="`/games/${game.game_id}${game.hero_image}`"
         class="hero-image"
         :alt="`${game.name} key art`"
