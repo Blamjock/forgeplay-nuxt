@@ -54,7 +54,7 @@ const gameStatus = computed(() =>
             :src="`/games/${game.game_id}${game.logo}`"
             :alt="game.subtitle ? `${game.name} ${game.subtitle}` : game.name"
             width="960"
-            height="384"
+            fit="inside"
             loading="eager"
             densities="1x"
           />
@@ -69,7 +69,16 @@ const gameStatus = computed(() =>
     </div>
     <div class="hero-image-wrapper">
       <div class="hero-image">
+        <img
+        v-if="game.game_id === 'candy-math-land'"
+        :src="`/images/games/${game.game_id}${game.hero_image}`"
+        class="hero-image"
+        :alt="`${game.name} key art`"
+        loading="eager"
+        fetchpriority="high"
+        />
         <NuxtImg
+        v-else
         :src="`/games/${game.game_id}${game.hero_image}`"
         class="hero-image"
         :alt="`${game.name} key art`"
@@ -122,8 +131,8 @@ const gameStatus = computed(() =>
   }
   .hero-logo {
     @apply m-0 w-full max-w-[34rem];
-    img {
-      @apply block h-auto w-full;
+    :deep(img) {
+      @apply block h-auto w-full max-w-full;
     }
   }
   .hero-content {
