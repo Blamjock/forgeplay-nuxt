@@ -54,7 +54,7 @@ const gameStatus = computed(() =>
             :src="`/games/${game.game_id}${game.logo}`"
             :alt="game.subtitle ? `${game.name} ${game.subtitle}` : game.name"
             width="960"
-            height="384"
+            fit="inside"
             loading="eager"
             densities="1x"
           />
@@ -122,8 +122,8 @@ const gameStatus = computed(() =>
   }
   .hero-logo {
     @apply m-0 w-full max-w-[34rem];
-    img {
-      @apply block h-auto w-full;
+    :deep(img) {
+      @apply block h-auto w-full max-w-full;
     }
   }
   .hero-content {
