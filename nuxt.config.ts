@@ -60,6 +60,8 @@ export default defineNuxtConfig({
     '/contact/': { prerender: true },
     '/games/': { prerender: true },
     '/games/**': { prerender: true },
+    '/games/last-whisper': { redirect: { to: '/games/shadows-of-the-mountain/', statusCode: 301 } },
+    '/games/last-whisper/': { redirect: { to: '/games/shadows-of-the-mountain/', statusCode: 301 } },
     '/join-the-test/': { prerender: true },
     '/privacy-policy/': { prerender: true },
   },
