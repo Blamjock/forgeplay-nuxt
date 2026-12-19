@@ -40,6 +40,7 @@ export default defineContentConfig({
           slides: z.array(z.object({
             url: z.string(),
             type: z.enum(['image', 'video']).default('image'),
+            poster: z.string().optional(),
             alt: z.string().optional()
           })).default([]),
           options: z.object({
