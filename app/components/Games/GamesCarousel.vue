@@ -4,6 +4,7 @@ import type { GamesCollectionItem } from '@nuxt/content';
 import { watchOnce } from '@vueuse/core';
 
   const {carousel, gameId} = defineProps<{carousel: GamesCollectionItem['carousel'], gameId: GamesCollectionItem['id'] }>();
+  const slideLogo = computed(() => gameId === 'last-whisper' ? `/images/games/${gameId}/icon.jpg` : null);
   const selectedIndex = ref<number>(0);
   const root = ref<HTMLElement | null>(null);
   const [emblaMainRef, emblaMainApi] = emblaCarouselVue(carousel?.options);
@@ -55,24 +56,32 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
     <div ref="emblaMainRef" class="embla__viewport">
       <div class="embla__container">
         <div v-for="(slide, index) in carousel?.slides" :key="`slide-${index}`" class="embla__slide" :data-index="index">
-          <video
-            v-if="slide.type === 'video'"
-            class="embla__image embla__video"
-            :src="slideSrc(slide.url)"
-            :poster="slide.poster ? slideSrc(slide.poster) : undefined"
-            :aria-label="slide.alt || 'Trailer'"
-            controls
-            playsinline
-            preload="metadata"
-          />
-          <NuxtImg
-            v-else
-            :src="`/games/${gameId}${slide.url}`"
-            class="embla__image"
-            :alt="slide.alt || `Gameplay screenshot ${index + 1}`"
-            loading="lazy"
-            sizes="100vw md:800px"
-          />
+          <div class="embla__media">
+            <video
+              v-if="slide.type === 'video'"
+              class="embla__image embla__video"
+              :src="slideSrc(slide.url)"
+              :poster="slide.poster ? slideSrc(slide.poster) : undefined"
+              :aria-label="slide.alt || 'Trailer'"
+              controls
+              playsinline
+              preload="metadata"
+            />
+            <NuxtImg
+              v-else
+              :src="`/games/${gameId}${slide.url}`"
+              class="embla__image"
+              :alt="slide.alt || `Gameplay screenshot ${index + 1}`"
+              loading="lazy"
+              sizes="100vw md:800px"
+            />
+            <img
+              v-if="slideLogo"
+              class="embla__logo"
+              :src="slideLogo"
+              alt=""
+            >
+          </div>
         </div>
       </div>
     </div>
@@ -154,6 +163,13 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
   }
 }
 
+.embla__media {
+  @apply relative h-full w-full;
+}
+.embla__logo {
+  @apply absolute top-[4%] left-[4%] w-[11%] max-w-16 h-auto rounded-lg border-2 border-white pointer-events-none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
 .embla__image {
   @apply rounded-lg object-contain h-full w-full;
   &:is(.embla__vertical .embla__image) {

@@ -24,6 +24,7 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
 const gameStatus = computed(() =>
   props.game.game_id ? gamesStatus.value[props.game.game_id] : null,
 )
+const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
 </script>
 
 <template>
@@ -40,7 +41,7 @@ const gameStatus = computed(() =>
       fetchpriority="high"
       densities="1x"
       />
-      <div class="hero-content">
+      <div class="hero-content" :class="{ 'hero-content--lockup': game.compact_title_rest }">
         <NuxtImg
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
@@ -59,7 +60,21 @@ const gameStatus = computed(() =>
             densities="1x"
           />
         </component>
-        <component v-else :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
+        <component
+          v-else
+          :is="isGamePage ? 'h1' : 'h2'"
+          class="page-title min-w-0 max-w-full"
+          :class="titleLines.length ? ['page-title--lockup', { 'page-title--compact-rest': game.compact_title_rest, 'page-title--fit': game.title_fit }] : 'w-min sm:min-w-1/2'"
+        >
+          <template v-if="titleLines.length">
+            <span
+              v-for="(line, index) in titleLines"
+              :key="line"
+              :class="index === 0 ? 'page-title__lead' : 'page-title__rest'"
+            >{{ line }}</span>
+          </template>
+          <template v-else>{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</template>
+        </component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
@@ -138,6 +153,34 @@ const gameStatus = computed(() =>
   .hero-content {
     @apply h-full flex flex-col justify-center gap-4 relative min-w-0 max-w-full z-10 lg:max-w-[58%] xl:max-w-[52%];
     filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.5));
+  }
+  .hero-content--lockup {
+    @apply gap-2;
+    .hero-meta {
+      @apply mb-4;
+    }
+  }
+  .page-title--lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    max-width: 100%;
+  }
+  .page-title__lead {
+    color: var(--color-foreground);
+  }
+  .page-title__rest {
+    color: transparent;
+    white-space: nowrap;
+  }
+  .page-title--compact-rest .page-title__rest {
+    font-size: 0.75em;
+  }
+  @media (min-width: 1024px) {
+    .page-title--fit .page-title__rest {
+      font-size: clamp(4rem, 5.6vw, 4.6rem);
+    }
   }
   .hero-meta {
     @apply min-w-0 max-w-full;
