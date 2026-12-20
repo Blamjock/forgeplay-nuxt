@@ -4,7 +4,21 @@ import type { GamesCollectionItem } from '@nuxt/content';
 import { watchOnce } from '@vueuse/core';
 
   const {carousel, gameId} = defineProps<{carousel: GamesCollectionItem['carousel'], gameId: GamesCollectionItem['id'] }>();
-  const slideLogo = computed(() => gameId === 'last-whisper' ? `/images/games/${gameId}/icon.jpg` : null);
+  const slideLogo = computed(() => {
+    if (gameId === 'last-whisper')
+      return `/images/games/${gameId}/icon.jpg`
+    if (gameId === 'candy-math-land')
+      return `/images/games/${gameId}/logo.png`
+    return null
+  });
+  function showSlideLogo(url: string) {
+    if (!slideLogo.value)
+      return false
+    // The coming-soon banner already has the Candy Math Land logo in the artwork.
+    if (gameId === 'candy-math-land' && url === '/banner.jpg')
+      return false
+    return true
+  }
   const selectedIndex = ref<number>(0);
   const root = ref<HTMLElement | null>(null);
   const [emblaMainRef, emblaMainApi] = emblaCarouselVue(carousel?.options);
@@ -76,9 +90,10 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
               sizes="100vw md:800px"
             />
             <img
-              v-if="slideLogo"
+              v-if="showSlideLogo(slide.url)"
               class="embla__logo"
-              :src="slideLogo"
+              :class="{ 'embla__logo--mark': gameId === 'candy-math-land' }"
+              :src="slideLogo ?? undefined"
               alt=""
             >
           </div>
@@ -169,6 +184,11 @@ watchOnce(emblaMainApi, (emblaMainApi) => {
 .embla__logo {
   @apply absolute top-[4%] left-[4%] w-[11%] max-w-16 h-auto rounded-lg border-2 border-white pointer-events-none;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.embla__logo--mark {
+  @apply top-[3%] left-[3%] w-[20%] max-w-36 rounded-none border-0;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
 }
 .embla__image {
   @apply rounded-lg object-contain h-full w-full;
