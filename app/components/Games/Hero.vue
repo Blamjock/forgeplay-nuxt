@@ -41,7 +41,7 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
       fetchpriority="high"
       densities="1x"
       />
-      <div class="hero-content" :class="{ 'hero-content--lockup': titleLines.length }">
+      <div class="hero-content" :class="{ 'hero-content--lockup': game.compact_title_rest }">
         <NuxtImg
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
@@ -64,7 +64,7 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
           v-else
           :is="isGamePage ? 'h1' : 'h2'"
           class="page-title min-w-0 max-w-full"
-          :class="titleLines.length ? 'page-title--lockup' : 'w-min sm:min-w-1/2'"
+          :class="titleLines.length ? ['page-title--lockup', { 'page-title--compact-rest': game.compact_title_rest, 'page-title--fit': game.title_fit }] : 'w-min sm:min-w-1/2'"
         >
           <template v-if="titleLines.length">
             <span
@@ -171,8 +171,16 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
     color: var(--color-foreground);
   }
   .page-title__rest {
-    font-size: 0.75em;
     color: transparent;
+    white-space: nowrap;
+  }
+  .page-title--compact-rest .page-title__rest {
+    font-size: 0.75em;
+  }
+  @media (min-width: 1024px) {
+    .page-title--fit {
+      font-size: clamp(3.4rem, 5.2vw, 5.1rem);
+    }
   }
   .hero-meta {
     @apply min-w-0 max-w-full;
