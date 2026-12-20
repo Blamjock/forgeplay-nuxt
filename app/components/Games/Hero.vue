@@ -41,7 +41,7 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
       fetchpriority="high"
       densities="1x"
       />
-      <div class="hero-content">
+      <div class="hero-content" :class="{ 'hero-content--lockup': titleLines.length }">
         <NuxtImg
         :src="`/games/${game.game_id}${game.icon}`"
         class="icon"
@@ -153,6 +153,12 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
   .hero-content {
     @apply h-full flex flex-col justify-center gap-4 relative min-w-0 max-w-full z-10 lg:max-w-[58%] xl:max-w-[52%];
     filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.5));
+  }
+  .hero-content--lockup {
+    @apply gap-2;
+    .hero-meta {
+      @apply mb-4;
+    }
   }
   .page-title--lockup {
     display: flex;
