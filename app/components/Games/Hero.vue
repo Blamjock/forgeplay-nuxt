@@ -178,8 +178,8 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
     font-size: 0.75em;
   }
   @media (min-width: 1024px) {
-    .page-title--fit {
-      font-size: clamp(3.4rem, 5.2vw, 5.1rem);
+    .page-title--fit .page-title__rest {
+      font-size: clamp(4rem, 5.6vw, 4.6rem);
     }
   }
   .hero-meta {
