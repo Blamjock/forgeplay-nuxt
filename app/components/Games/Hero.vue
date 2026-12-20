@@ -67,9 +67,11 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
           :class="titleLines.length ? 'page-title--lockup' : 'w-min sm:min-w-1/2'"
         >
           <template v-if="titleLines.length">
-            <template v-for="(line, index) in titleLines" :key="line">
-              <br v-if="index > 0">{{ line }}
-            </template>
+            <span
+              v-for="(line, index) in titleLines"
+              :key="line"
+              :class="index === 0 ? 'page-title__lead' : 'page-title__rest'"
+            >{{ line }}</span>
           </template>
           <template v-else>{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</template>
         </component>
@@ -153,18 +155,18 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
     filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.5));
   }
   .page-title--lockup {
-    width: 100%;
-    font-size: clamp(2.35rem, 10.2vw, 2.65rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    max-width: 100%;
   }
-  @media (min-width: 640px) {
-    .page-title--lockup {
-      font-size: clamp(3.5rem, 9.2vw, 5.1rem);
-    }
+  .page-title__lead {
+    color: var(--color-foreground);
   }
-  @media (min-width: 1024px) {
-    .page-title--lockup {
-      font-size: clamp(3.15rem, 5.5vw, 5rem);
-    }
+  .page-title__rest {
+    font-size: 0.75em;
+    color: transparent;
   }
   .hero-meta {
     @apply min-w-0 max-w-full;
