@@ -21,6 +21,7 @@ export default defineContentConfig({
         logo: z.string().optional(),
         name: z.string(),
         subtitle: z.string().optional(),
+        title_lines: z.array(z.string()).optional(),
         game_id: z.string(),
         description: z.string().optional(),
         cover_image: z.string().optional(),

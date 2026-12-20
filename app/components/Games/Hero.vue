@@ -24,6 +24,7 @@ if (props.game.game_id && !gamesStatus.value[props.game.game_id]) {
 const gameStatus = computed(() =>
   props.game.game_id ? gamesStatus.value[props.game.game_id] : null,
 )
+const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
 </script>
 
 <template>
@@ -59,7 +60,19 @@ const gameStatus = computed(() =>
             densities="1x"
           />
         </component>
-        <component v-else :is="isGamePage ? 'h1' : 'h2'" class="page-title w-min min-w-0 max-w-full sm:min-w-1/2">{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</component>
+        <component
+          v-else
+          :is="isGamePage ? 'h1' : 'h2'"
+          class="page-title min-w-0 max-w-full"
+          :class="titleLines.length ? 'page-title--lockup' : 'w-min sm:min-w-1/2'"
+        >
+          <template v-if="titleLines.length">
+            <template v-for="(line, index) in titleLines" :key="line">
+              <br v-if="index > 0">{{ line }}
+            </template>
+          </template>
+          <template v-else>{{ game.name }}<br v-if="game.subtitle">{{ game.subtitle }}</template>
+        </component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
           <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
@@ -138,6 +151,20 @@ const gameStatus = computed(() =>
   .hero-content {
     @apply h-full flex flex-col justify-center gap-4 relative min-w-0 max-w-full z-10 lg:max-w-[58%] xl:max-w-[52%];
     filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.5));
+  }
+  .page-title--lockup {
+    width: 100%;
+    font-size: clamp(2.35rem, 10.2vw, 2.65rem);
+  }
+  @media (min-width: 640px) {
+    .page-title--lockup {
+      font-size: clamp(3.5rem, 9.2vw, 5.1rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-title--lockup {
+      font-size: clamp(3.15rem, 5.5vw, 5rem);
+    }
   }
   .hero-meta {
     @apply min-w-0 max-w-full;
