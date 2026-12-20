@@ -15,7 +15,7 @@ Drop-in assets for the Polltail (Laser Chicken) game page on ForgePlay
 | Cover | `cover.jpg` | 1280×720 JPEG | Logo over `bg_menu.png` |
 | Slide 1 | `composed/meet-the-flock-no-weapons.jpg` | 1920×1080 JPEG | WEB_06 cast, no weapons, no text |
 | Slide 2 | `composed/roster-no-weapons.jpg` | 1920×1080 JPEG | WEB_07 roster, no weapons, no text |
-| Slide 3 | `composed/combat/gameplay-WEB_02.jpg` | 1920×1080 JPEG | WEB_02 combat with weapons, no text |
+| Slide 3 | `composed/combat/gameplay-WEB_02.jpg` | 1920×1080 JPEG | WEB_02 chickens exiting portals, no projectiles, title kept |
 | Slide 4 | `composed/portals-read-the-arc.jpg` | 1920×1080 JPEG | WEB_04A arc with weapons, no text |
 
 Slides omit the `04_text` layer so the site can put copy in accessible HTML
