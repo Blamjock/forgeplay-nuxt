@@ -46,7 +46,7 @@ if (data.value) {
               :kicker="gamesStatus[game.game_id]?.status"
               :title="game.title"
               cta-label="Game details"
-              :cta-url="game.path"
+              :cta-url="publicPath(game.path)"
               stacked
               class="game-list-card__copy min-w-0 w-full"
             >

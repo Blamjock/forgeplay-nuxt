@@ -38,7 +38,7 @@ useSchemaOrg([
       kicker="Beta testing"
       title="Help us make our games better"
       cta-label="Join the test"
-      cta-url="/join-the-test"
+      cta-url="/join-the-test/"
       bg-image="/images/footer-bg.jpg"
       bg-image-mobile="/images/footer-bg-mobile.jpg">
       <p class="sm:text-lg mb-10">

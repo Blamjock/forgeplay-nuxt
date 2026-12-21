@@ -48,7 +48,7 @@ const { data: games } = await useAsyncData('join_test_games', () => {
           kicker="How it works"
           title="Three simple steps to start testing"
           cta-label="Talk to us"
-          cta-url="/contact"
+          cta-url="/contact/"
           class="highlight"
         >
           <ol class="sm:text-lg mb-6 list-decimal pl-5 space-y-3">
@@ -85,7 +85,7 @@ const { data: games } = await useAsyncData('join_test_games', () => {
               <p class="text-sm sm:text-base grow">
                 {{ game.description }}
               </p>
-              <NuxtLink class="btn btn-ghost self-start max-w-full" :to="game.path">
+              <NuxtLink class="btn btn-ghost self-start max-w-full" :to="publicPath(game.path)">
                 <span class="truncate">Discover {{ game.name }}</span>
               </NuxtLink>
             </div>
@@ -101,7 +101,7 @@ const { data: games } = await useAsyncData('join_test_games', () => {
           >
             Join Discord
           </NuxtLink>
-          <NuxtLink class="btn btn-ghost" to="/contact">
+          <NuxtLink class="btn btn-ghost" to="/contact/">
             Contact the team
           </NuxtLink>
         </div>

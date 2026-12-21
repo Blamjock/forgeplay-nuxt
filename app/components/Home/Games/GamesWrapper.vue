@@ -27,7 +27,7 @@ if (data.value) {
         kicker="Games"
         title="Our latest creations"
         cta-label="Discover our games"
-        cta-url="/games"
+        cta-url="/games/"
         class="md:sticky top-8 z-10"
         >
         <p class="sm:text-lg mb-6">
@@ -43,7 +43,7 @@ if (data.value) {
           :key="game.game_id"
           :image="game.cover_image && `/games/${game.game_id}${game.cover_image}`"
           :title="game.name"
-          :url="game.path"
+          :url="publicPath(game.path)"
           >
           <span v-if="gamesStatus[game.game_id]?.comingSoon" class="rounded-full px-4 py-1 text-sm bg-red absolute top-6 left-6 inline-block z-10 drop-shadow-md">Coming soon</span>
           </BaseCoverCard>
