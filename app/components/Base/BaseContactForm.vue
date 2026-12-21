@@ -88,7 +88,7 @@ const handleSubmit = async (event: Event) => {
         <input id="privacy" type="checkbox" name="privacy" required>
         <label for="privacy">
           I've read and accept ForgePlay
-          <NuxtLink to="/privacy-policy">privacy policy</NuxtLink>
+          <NuxtLink to="/privacy-policy/">privacy policy</NuxtLink>
         </label>
       </div>
       <div class="text-center">

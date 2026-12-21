@@ -77,7 +77,7 @@ const titleLines = computed(() => props.game.title_lines?.filter(Boolean) ?? [])
         </component>
         <p class="hero-meta text-base sm:text-lg mb-10 flex flex-wrap items-center gap-x-2 gap-y-1"><span class="font-display font-medium text-orange uppercase tracking-widest">{{ game.genre }}</span> <span aria-hidden="true">/</span> <span class="text-yellow">{{ gameStatus?.status }}</span> </p>
         <div>
-          <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="game.path"><span>Discover {{ game.name }}</span></NuxtLink>
+          <NuxtLink v-if="!isGamePage" class="btn btn-ghost" :to="publicPath(game.path)"><span>Discover {{ game.name }}</span></NuxtLink>
         </div>
       </div>
       

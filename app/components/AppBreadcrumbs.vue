@@ -1,7 +1,13 @@
 <script lang="ts" setup>
 import { ChevronRightIcon } from 'lucide-vue-next';
 
-const items = useBreadcrumbItems();
+const rawItems = useBreadcrumbItems()
+const items = computed(() =>
+  rawItems.value.map((item) => {
+    const to = typeof item.to === 'string' ? publicPath(item.to) : item.to
+    return { ...item, to }
+  }),
+)
 const currentLabel = useState<string | null>('breadcrumb-current-label', () => null)
 </script>
 

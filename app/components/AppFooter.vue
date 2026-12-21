@@ -26,10 +26,10 @@
         </li>
       </ul>
       <ul class="footer-nav__links">
-        <li><NuxtLink to="/games">Games</NuxtLink></li>
-        <li><NuxtLink to="/about">About Us</NuxtLink></li>
-        <li><NuxtLink to="/contact">Contact</NuxtLink></li>
-        <li><NuxtLink to="/join-the-test">Join the Test</NuxtLink></li>
+        <li><NuxtLink to="/games/">Games</NuxtLink></li>
+        <li><NuxtLink to="/about/">About Us</NuxtLink></li>
+        <li><NuxtLink to="/contact/">Contact</NuxtLink></li>
+        <li><NuxtLink to="/join-the-test/">Join the Test</NuxtLink></li>
       </ul>
       <NuxtLink class="footer-logo wrapper-grid" to="/">
         <AppLogo />
@@ -37,7 +37,7 @@
       <div class="footer-bottom">
         <p>
           <span>&copy; {{ new Date().getFullYear() }} ForgePlay Studio</span>
-          <NuxtLink to="/privacy-policy">Privacy Policy</NuxtLink>
+          <NuxtLink to="/privacy-policy/">Privacy Policy</NuxtLink>
           
         </p>
         <p>

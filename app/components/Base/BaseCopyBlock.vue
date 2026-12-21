@@ -19,7 +19,7 @@ withDefaults(defineProps<{
     </header>
     <div class="copy-block__body mt-6 sm:mt-10 min-w-0">
       <slot />
-      <NuxtLink v-if="ctaUrl" class="btn max-w-full" :to="ctaUrl">
+      <NuxtLink v-if="ctaUrl" class="btn max-w-full" :to="publicPath(ctaUrl)">
         <span class="truncate">{{ ctaLabel }}</span>
       </NuxtLink>
     </div>

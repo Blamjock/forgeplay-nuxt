@@ -48,7 +48,7 @@ useSchemaOrg([
         kicker="Meet the team"
         title="Our team has a clear mission: "
         cta-label="Discover our games"
-        cta-url="/games"
+        cta-url="/games/"
         class="highlight">
         <p class="sm:text-lg mb-6">
           Create games that stimulate critical thinking, creativity, and deliver important messages to inspire players.
@@ -63,7 +63,7 @@ useSchemaOrg([
       kicker="Beta testing"
       title="Help us make our games better"
       cta-label="Join the test"
-      cta-url="/join-the-test"
+      cta-url="/join-the-test/"
       bg-image="/images/footer-bg.jpg"
       bg-image-mobile="/images/footer-bg-mobile.jpg">
       <p class="sm:text-lg mb-10">

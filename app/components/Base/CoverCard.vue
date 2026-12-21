@@ -14,7 +14,7 @@ withDefaults(defineProps<ICoverCardProps>(), {
 
 <template>
   <div class="cover-card" :class="{'aspect-video': aspectRatio === 'landscape', 'aspect-square': aspectRatio === 'square', 'aspect-[9/16]': aspectRatio === 'portrait'}">
-    <NuxtLink v-if="url" :to="url" class="cover-card-content">
+    <NuxtLink v-if="url" :to="publicPath(url)" class="cover-card-content">
       <slot />
       <div class="cover-image_wrapper" :class="{'bg-neutral-700/70': !image}">
         <NuxtImg v-if="image" :src="image" :alt="`${title} cover`" class="cover-image" loading="lazy" />
