@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-
+const { openNewsletter } = useNewsletter()
 </script>
 
 <template>
@@ -38,7 +38,8 @@
         <p>
           <span>&copy; {{ new Date().getFullYear() }} ForgePlay Studio</span>
           <NuxtLink to="/privacy-policy/">Privacy Policy</NuxtLink>
-          
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <button type="button" class="footer-newsletter" @click="openNewsletter">Newsletter</button>
         </p>
         <p>
           Made with ❤️ by 
@@ -86,11 +87,22 @@
   .footer-bottom{
     @apply flex justify-between items-center py-12 max-lg:pb-32 max-lg:flex-col gap-4 max-lg:text-center max-sm:text-sm;
     
-      a {
+      a, .footer-newsletter {
         @apply hover:text-orange transition-colors duration-200 underline;
       }
+      .footer-sep {
+        @apply inline-block px-4;
+      }
+      .footer-newsletter {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
       p:first-child{
-        span {
+        span:not(.footer-sep) {
         @apply inline-block pr-4 mr-4 border-r border-foreground;
       }
       }
