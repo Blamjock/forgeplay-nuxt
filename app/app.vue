@@ -8,6 +8,7 @@ const route = useRoute();
     <AppBreadcrumbs v-if="route.path !== '/'" />
     <NuxtPage />
     <AppFooter />
+    <NewsletterPopup />
     <SvgNoiseFilter />
   </div>
 </template>

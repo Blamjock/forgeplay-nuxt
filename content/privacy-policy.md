@@ -13,6 +13,7 @@ Le modifiche e gli aggiornamenti saranno vincolanti non appena pubblicati sull�
 Il Titolare tratta le seguenti tipologie di Dati Personali forniti volontariamente dall’Interessato:
 
 - **Dati di contatto**: nome, cognome, indirizzo, e-mail, telefono, immagini, credenziali di autenticazione, eventuali ulteriori informazioni inviate dall'Interessato, etc.
+- **Dati della newsletter**: indirizzo e-mail e consenso all’iscrizione, forniti volontariamente tramite il modulo di iscrizione sul sito.
 
 Il Titolare tratta le seguenti tipologie di Dati Personali raccolti in maniera automatizzata:
 
@@ -36,6 +37,8 @@ Il trattamento dei Dati Personali è necessario:
   1.  **l’adempimento di qualunque obbligo previsto dalle vigenti normative**, leggi e regolamenti, in particolare, in materia tributaria e fiscale
 
 I Dati Personali dell'Interessato possono inoltre essere utilizzati dal Titolare per tutelarsi in giudizio avanti le sedi giudiziarie competenti.
+
+Il trattamento dell’indirizzo e-mail per l’invio della newsletter di ForgePlay Studio (novità sui giochi, playtest e uscite) si basa sul consenso dell’Interessato, raccolto con casella di spunta nel modulo di iscrizione. In questa fase provvisoria l’indirizzo viene salvato in un elenco sul server del sito, non consultabile dal browser, in attesa del collegamento a un servizio di invio newsletter. Il consenso può essere revocato in qualsiasi momento, scrivendo a massimiliano.ariani@gmail.com. In caso di revoca, l’indirizzo e-mail viene cancellato dalla lista.
 
 ## Modalità di trattamento e destinatari dei Dati Personali
 
@@ -83,4 +86,4 @@ Gli Interessati possono esercitare determinati diritti con riferimento ai Dati P
 
 Per esercitare i propri diritti, gli Interessati possono indirizzare una richiesta al seguente indirizzo e-mail massimiliano.ariani@gmail.com. Le richieste saranno prese in carico dal Titolare immediatamente ed evase nel più breve tempo possibile, in ogni caso entro 30 giorni.
 
-Ultimo aggiornamento: **06/05/2023**
+Ultimo aggiornamento: **22/12/2026**

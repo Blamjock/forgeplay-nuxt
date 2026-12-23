@@ -20,3 +20,8 @@ RewriteRule ^games/last-whisper(?:/index\.html)?/?$ /games/shadows-of-the-mounta
 # /path/index.html → /path/  (and /index.html → /)
 RewriteCond %{THE_REQUEST} \s/+(.+/)?index\.html[\s?] [NC]
 RewriteRule ^ /%1 [L,R=301]
+
+# Provisional newsletter list: writable by PHP, not downloadable from the browser.
+<Files "newsletter-subscribers.txt">
+  Require all denied
+</Files>
