@@ -4,10 +4,10 @@ const props = defineProps<{
   title: string;
   bgImage?: string;
 }>();
-const bgUrl = computed(() => `url(${props.bgImage})`);
+const bgUrl = computed(() => props.bgImage ? `url(${props.bgImage})` : undefined);
 </script>
 <template>
-  <section class="page-hero" :class="{'bg-(image:--bgUrl)': bgUrl}">
+  <section class="page-hero" :class="{ 'bg-(image:--bgUrl)': bgUrl }">
     <div class="page-hero__inner">
         <div>
             <h1 class="page-title w-min">{{ title }}</h1>
