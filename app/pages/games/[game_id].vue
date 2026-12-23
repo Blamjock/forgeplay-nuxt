@@ -5,14 +5,6 @@ const { data } = await useAsyncData(route.path, () => {
 });
 
 const game = computed(() => data.value)
-const breadcrumbLabel = useState<string | null>('breadcrumb-current-label', () => null)
-breadcrumbLabel.value = game.value?.name ?? null
-watchEffect(() => {
-  breadcrumbLabel.value = game.value?.name ?? null
-})
-onUnmounted(() => {
-  breadcrumbLabel.value = null
-})
 const title = computed(() => game.value?.name || game.value?.title || 'Game')
 const description = computed(() =>
   game.value?.description

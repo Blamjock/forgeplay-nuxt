@@ -4,14 +4,23 @@ const formFeedback = ref({
   message: '',
   status: '',
 })
-const messageSent = ref(false)
 const submitted = ref(false)
+const sending = ref(false)
 const success = ref(false)
 
 const handleSubmit = async (event: Event) => {
   event.preventDefault()
+  submitted.value = true
 
   const myForm = event.target as HTMLFormElement
+  if (!myForm.checkValidity()) {
+    myForm.reportValidity()
+    return
+  }
+
+  sending.value = true
+  formFeedback.value = { title: '', message: '', status: '' }
+
   const formData = new FormData(myForm)
   const urlSearchParams = new URLSearchParams()
 
@@ -20,21 +29,22 @@ const handleSubmit = async (event: Event) => {
   })
 
   try {
-    const response = await fetch('/contact', {
+    const response = await fetch('/contact.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: urlSearchParams.toString(),
     })
 
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`)
+    const result = await response.json().catch(() => null)
+    if (!response.ok || !result?.ok) {
+      throw new Error(result?.error || `Request failed with status ${response.status}`)
     }
 
     formFeedback.value.status = 'success'
     formFeedback.value.title = 'Thank you for your message!'
     formFeedback.value.message = 'We will get back to you shortly.'
-    messageSent.value = true
     success.value = true
+    submitted.value = false
     myForm.reset()
   }
   catch (error) {
@@ -43,8 +53,10 @@ const handleSubmit = async (event: Event) => {
     formFeedback.value.message = error instanceof Error
       ? error.message
       : 'Please try again later or reach us on Discord.'
-    messageSent.value = true
     success.value = false
+  }
+  finally {
+    sending.value = false
   }
 }
 </script>
@@ -52,15 +64,14 @@ const handleSubmit = async (event: Event) => {
 <template>
   <div class="mb-6 relative">
     <form
+      v-if="!success"
       name="contact"
       method="post"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      :class="{ sent: messageSent, success: success, submitted: submitted }"
+      action="/contact.php"
+      :class="{ submitted: submitted }"
       @submit="handleSubmit"
     >
       <div class="form-group">
-        <input type="hidden" name="form-name" value="contact">
         <p class="hidden">
           <label>
             Don’t fill this out if you’re human:
@@ -92,7 +103,7 @@ const handleSubmit = async (event: Event) => {
         </label>
       </div>
       <div class="text-center">
-        <button class="btn" type="submit" :disabled="submitted && success" @click="submitted = true">
+        <button class="btn" type="submit" :disabled="sending">
           Send Message
         </button>
       </div>
@@ -123,9 +134,9 @@ const handleSubmit = async (event: Event) => {
       span{
         @apply translate-y-2 scale-75;
       }
-      
+
     }
-    
+
   }
   input, textarea{
     @apply font-sans p-2 w-full text-lg xl:text-xl bg-transparent border-b rounded-none border-primary transition-colors duration-500 text-transparent placeholder:text-transparent;
@@ -136,14 +147,14 @@ const handleSubmit = async (event: Event) => {
     &:focus, &:not(:placeholder-shown){
       @apply text-foreground;
     }
-    
+
     &:is(.submitted :invalid){
-      
+
       @apply border-red-700 bg-red-200 ;
-      
+
     }
   }
-  
+
 }
 .form-check{
     @apply flex justify-center gap-2 p-10;
@@ -152,7 +163,7 @@ const handleSubmit = async (event: Event) => {
       &:is(.submitted :invalid){
       outline: auto;
       @apply outline-red-700 outline-2 bg-red-200 ;
-      
+
     }
     }
     label{
