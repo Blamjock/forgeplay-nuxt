@@ -38,7 +38,7 @@ Il trattamento dei Dati Personali è necessario:
 
 I Dati Personali dell'Interessato possono inoltre essere utilizzati dal Titolare per tutelarsi in giudizio avanti le sedi giudiziarie competenti.
 
-Il trattamento dell’indirizzo e-mail per l’invio della newsletter di ForgePlay Studio (novità sui giochi, playtest e uscite) si basa sul consenso dell’Interessato, raccolto con casella di spunta nel modulo di iscrizione. Il consenso può essere revocato in qualsiasi momento, scrivendo a massimiliano.ariani@gmail.com. In caso di revoca, l’indirizzo e-mail viene cancellato dalla lista.
+Il trattamento dell’indirizzo e-mail per l’invio della newsletter di ForgePlay Studio (novità sui giochi, playtest e uscite) si basa sul consenso dell’Interessato, raccolto con casella di spunta nel modulo di iscrizione. In questa fase provvisoria l’indirizzo viene salvato in un elenco sul server del sito, non consultabile dal browser, in attesa del collegamento a un servizio di invio newsletter. Il consenso può essere revocato in qualsiasi momento, scrivendo a massimiliano.ariani@gmail.com. In caso di revoca, l’indirizzo e-mail viene cancellato dalla lista.
 
 ## Modalità di trattamento e destinatari dei Dati Personali
 

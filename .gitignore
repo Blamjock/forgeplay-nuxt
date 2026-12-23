@@ -25,3 +25,7 @@ logs
 
 # Local Netlify folder
 .netlify
+
+# Provisional newsletter list written by public/newsletter.php
+newsletter-subscribers.txt
+public/newsletter-subscribers.txt

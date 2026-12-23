@@ -134,14 +134,15 @@ const handleSubmit = async (event: Event) => {
   })
 
   try {
-    const response = await fetch('/', {
+    const response = await fetch('/newsletter.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: urlSearchParams.toString(),
     })
 
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`)
+    const result = await response.json().catch(() => null)
+    if (!response.ok || !result?.ok) {
+      throw new Error(result?.error || `Request failed with status ${response.status}`)
     }
 
     remember('subscribed')
@@ -210,13 +211,10 @@ const handleSubmit = async (event: Event) => {
           v-show="feedback.status !== 'success' && !alreadySubscribed"
           name="newsletter"
           method="post"
-          action="/"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
+          action="/newsletter.php"
           :class="{ submitted }"
           @submit="handleSubmit"
         >
-          <input type="hidden" name="form-name" value="newsletter">
           <p class="hidden">
             <label>
               Don’t fill this out if you’re human:
