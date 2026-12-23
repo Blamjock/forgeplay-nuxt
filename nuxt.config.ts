@@ -66,6 +66,8 @@ export default defineNuxtConfig({
     '/games/last-whisper/': { redirect: { to: '/games/shadows-of-the-mountain/', statusCode: 301 }, prerender: false },
     '/games/laser-chickens': { redirect: { to: '/games/polltail/', statusCode: 301 }, prerender: false },
     '/games/laser-chickens/': { redirect: { to: '/games/polltail/', statusCode: 301 }, prerender: false },
+    '/join-us': { redirect: { to: '/join-the-test/', statusCode: 301 }, prerender: false },
+    '/join-us/': { redirect: { to: '/join-the-test/', statusCode: 301 }, prerender: false },
     '/join-the-test/': { prerender: true },
     '/privacy-policy/': { prerender: true },
   },
