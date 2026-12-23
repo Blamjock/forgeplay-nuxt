@@ -36,7 +36,8 @@ const props = withDefaults(defineProps<NumberTickerProps>(), {
   class: "",
 });
 
-const transitionValue = ref(props.direction === "down" ? props.value : 0);
+// Start on the real value so prerendered HTML and crawlers do not see 0.
+const transitionValue = ref(props.value);
 
 const transitionOutput = useTransition(transitionValue, {
   delay: props.delay,
